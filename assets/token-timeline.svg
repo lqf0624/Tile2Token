@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 385" width="1100" height="385" role="img" aria-labelledby="title desc">
+  <title id="title">Tile grouping, AllReduce intervals and token emission times</title>
+  <desc id="desc">One synthetic TP2 request. Grouping one, two and four tiles gives 84, 44 and 24 AllReduces for 12,160 logical bytes. The first token arrives at 93.97, 61.98 and 46.05 microseconds.</desc>
+  <rect width="1100" height="385" rx="20" fill="#0c1932"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="19" fill="#f7faff">
+    <text x="30" y="41" font-weight="bold" letter-spacing="1.6">TILE</text>
+    <text x="166" y="41" font-weight="bold" letter-spacing="1.6">FLOW</text>
+    <rect x="254" y="26" width="5" height="16" fill="#6397ff"/>
+    <rect x="262" y="26" width="5" height="16" fill="#6397ff"/>
+    <rect x="270" y="26" width="5" height="16" fill="#6397ff"/>
+    <text x="285" y="41" fill="#d3dff3">AllReduce</text>
+    <text x="483" y="41" font-weight="bold" letter-spacing="1.6">TOKEN</text>
+    <path transform="translate(591 34)" fill="#45e4c4" d="M-10 0L-5 -9H5L10 0L5 9H-5Z"/>
+    <text x="610" y="41" fill="#d3dff3">Output token</text>
+    <text x="1066" text-anchor="end" y="41" font-weight="bold">E2E (µs)</text>
+    <path d="M30 65H1070" stroke="#364760"/>
+    <path d="M167 76V330" stroke="#2d405e" stroke-dasharray="4 6"/>
+    <text x="167" y="358" text-anchor="middle" fill="#a8bad6">0</text>
+    <path d="M293.67 76V330" stroke="#2d405e" stroke-dasharray="4 6"/>
+    <text x="293.67" y="358" text-anchor="middle" fill="#a8bad6">50</text>
+    <path d="M420.33 76V330" stroke="#2d405e" stroke-dasharray="4 6"/>
+    <text x="420.33" y="358" text-anchor="middle" fill="#a8bad6">100</text>
+    <path d="M547 76V330" stroke="#2d405e" stroke-dasharray="4 6"/>
+    <text x="547" y="358" text-anchor="middle" fill="#a8bad6">150</text>
+    <path d="M673.67 76V330" stroke="#2d405e" stroke-dasharray="4 6"/>
+    <text x="673.67" y="358" text-anchor="middle" fill="#a8bad6">200</text>
+    <path d="M800.33 76V330" stroke="#2d405e" stroke-dasharray="4 6"/>
+    <text x="800.33" y="358" text-anchor="middle" fill="#a8bad6">250</text>
+    <path d="M927 76V330" stroke="#2d405e" stroke-dasharray="4 6"/>
+    <text x="927" y="358" text-anchor="middle" fill="#a8bad6">300</text>
+    <text x="1066" y="358" text-anchor="end" fill="#a8bad6">µs</text>
+    <g transform="translate(0 129)">
+      <text x="30" y="-3" font-weight="bold" font-size="22">1 tile</text>
+      <text x="30" y="21" font-size="17" fill="#9fc1ff">84 calls</text>
+      <rect x="167" y="-8" width="702.84" height="16" rx="3" fill="#273e60"/>
+      <path fill="#6397ff" d="M172.07 -11h4.63v22H172.07ZM192.8 -11h4.27v22H192.8ZM197.92 -11h4.27v22H197.92ZM203.04 -11h4.27v22H203.04ZM208.16 -11h4.26v22H208.16ZM213.27 -11h4.27v22H213.27ZM218.39 -11h4.27v22H218.39ZM223.51 -11h4.27v22H223.51ZM228.63 -11h4.27v22H228.63ZM243.97 -11h4.27v22H243.97ZM249.09 -11h4.27v22H249.09ZM254.21 -11h4.27v22H254.21ZM259.33 -11h4.27v22H259.33ZM264.45 -11h4.26v22H264.45ZM269.56 -11h4.27v22H269.56ZM274.68 -11h4.27v22H274.68ZM279.8 -11h4.27v22H279.8ZM300.17 -11h4.27v22H300.17ZM305.29 -11h4.27v22H305.29ZM310.41 -11h4.26v22H310.41ZM315.52 -11h4.27v22H315.52ZM320.64 -11h4.27v22H320.64ZM325.76 -11h4.27v22H325.76ZM330.88 -11h4.27v22H330.88ZM336 -11h4.27v22H336ZM351.34 -11h4.27v22H351.34ZM356.46 -11h4.27v22H356.46ZM361.58 -11h4.27v22H361.58ZM366.7 -11h4.27v22H366.7ZM371.82 -11h4.26v22H371.82ZM376.93 -11h4.27v22H376.93ZM382.05 -11h4.27v22H382.05ZM387.17 -11h4.27v22H387.17ZM410.12 -11h4.25v22H410.12ZM430.45 -11h4.22v22H430.45ZM435.52 -11h4.22v22H435.52ZM440.59 -11h4.23v22H440.59ZM445.67 -11h4.22v22H445.67ZM460.92 -11h4.23v22H460.92ZM466 -11h4.22v22H466ZM471.07 -11h4.22v22H471.07ZM476.14 -11h4.23v22H476.14ZM496.45 -11h4.22v22H496.45ZM501.52 -11h4.22v22H501.52ZM506.59 -11h4.23v22H506.59ZM511.67 -11h4.22v22H511.67ZM526.93 -11h4.22v22H526.93ZM532 -11h4.22v22H532ZM537.07 -11h4.22v22H537.07ZM542.14 -11h4.23v22H542.14ZM565.05 -11h4.24v22H565.05ZM585.37 -11h4.23v22H585.37ZM590.45 -11h4.22v22H590.45ZM595.52 -11h4.22v22H595.52ZM600.59 -11h4.23v22H600.59ZM615.85 -11h4.23v22H615.85ZM620.93 -11h4.22v22H620.93ZM626 -11h4.22v22H626ZM631.07 -11h4.22v22H631.07ZM651.37 -11h4.23v22H651.37ZM656.45 -11h4.22v22H656.45ZM661.52 -11h4.22v22H661.52ZM666.59 -11h4.23v22H666.59ZM681.85 -11h4.23v22H681.85ZM686.93 -11h4.22v22H686.93ZM692 -11h4.22v22H692ZM697.07 -11h4.23v22H697.07ZM719.98 -11h4.24v22H719.98ZM740.3 -11h4.23v22H740.3ZM745.38 -11h4.22v22H745.38ZM750.45 -11h4.22v22H750.45ZM755.52 -11h4.22v22H755.52ZM770.78 -11h4.22v22H770.78ZM775.85 -11h4.23v22H775.85ZM780.93 -11h4.22v22H780.93ZM786 -11h4.22v22H786ZM806.3 -11h4.23v22H806.3ZM811.38 -11h4.22v22H811.38ZM816.45 -11h4.22v22H816.45ZM821.52 -11h4.23v22H821.52ZM836.78 -11h4.22v22H836.78ZM841.85 -11h4.23v22H841.85ZM846.93 -11h4.22v22H846.93ZM852 -11h4.22v22H852Z"/>
+      <path fill="#45e4c4" stroke="#0c1932" stroke-width="2.5" d="M394.06 0l5.5 -10h11l5.5 10l-5.5 10h-11ZM548.98 0l5.5 -10h11l5.5 10l-5.5 10h-11ZM703.91 0l5.5 -10h11l5.5 10l-5.5 10h-11ZM858.84 0l5.5 -10h11l5.5 10l-5.5 10h-11Z"/>
+      <text x="405.06" y="-24" text-anchor="middle" font-size="18" font-weight="bold" fill="#5bf0d3">TTFT 93.97</text>
+      <text x="1066" y="8" font-size="26" font-weight="bold" text-anchor="end">277.44</text>
+    </g>
+    <g transform="translate(0 216)">
+      <text x="30" y="-3" font-weight="bold" font-size="22">2 tiles</text>
+      <text x="30" y="21" font-size="17" fill="#9fc1ff">44 calls</text>
+      <rect x="167" y="-8" width="500.26" height="16" rx="3" fill="#273e60"/>
+      <path fill="#6397ff" d="M172.07 -11h4.63v22H172.07ZM192.8 -11h4.33v22H192.8ZM197.98 -11h4.32v22H197.98ZM203.15 -11h4.32v22H203.15ZM208.32 -11h4.32v22H208.32ZM223.72 -11h4.32v22H223.72ZM228.89 -11h4.32v22H228.89ZM234.06 -11h4.32v22H234.06ZM239.23 -11h4.32v22H239.23ZM259.66 -11h4.32v22H259.66ZM264.83 -11h4.32v22H264.83ZM270 -11h4.32v22H270ZM275.17 -11h4.32v22H275.17ZM290.57 -11h4.32v22H290.57ZM295.74 -11h4.32v22H295.74ZM300.91 -11h4.32v22H300.91ZM306.08 -11h4.32v22H306.08ZM329.09 -11h4.24v22H329.09ZM349.41 -11h4.23v22H349.41ZM354.49 -11h4.23v22H354.49ZM369.76 -11h4.23v22H369.76ZM374.84 -11h4.23v22H374.84ZM395.15 -11h4.23v22H395.15ZM400.23 -11h4.23v22H400.23ZM415.5 -11h4.23v22H415.5ZM420.58 -11h4.23v22H420.58ZM443.5 -11h4.24v22H443.5ZM463.82 -11h4.23v22H463.82ZM468.9 -11h4.23v22H468.9ZM484.17 -11h4.23v22H484.17ZM489.25 -11h4.23v22H489.25ZM509.57 -11h4.23v22H509.57ZM514.65 -11h4.23v22H514.65ZM529.92 -11h4.23v22H529.92ZM535 -11h4.23v22H535ZM557.91 -11h4.24v22H557.91ZM578.24 -11h4.23v22H578.24ZM583.32 -11h4.23v22H583.32ZM598.59 -11h4.23v22H598.59ZM603.67 -11h4.23v22H603.67ZM623.98 -11h4.23v22H623.98ZM629.06 -11h4.23v22H629.06ZM644.33 -11h4.23v22H644.33ZM649.41 -11h4.23v22H649.41Z"/>
+      <path fill="#45e4c4" stroke="#0c1932" stroke-width="2.5" d="M313.02 0l5.5 -10h11l5.5 10l-5.5 10h-11ZM427.43 0l5.5 -10h11l5.5 10l-5.5 10h-11ZM541.84 0l5.5 -10h11l5.5 10l-5.5 10h-11ZM656.26 0l5.5 -10h11l5.5 10l-5.5 10h-11Z"/>
+      <text x="324.02" y="-24" text-anchor="middle" font-size="18" font-weight="bold" fill="#5bf0d3">TTFT 61.98</text>
+      <text x="1066" y="8" font-size="26" font-weight="bold" text-anchor="end">197.47</text>
+    </g>
+    <g transform="translate(0 303)">
+      <text x="30" y="-3" font-weight="bold" font-size="22">4 tiles</text>
+      <text x="30" y="21" font-size="17" fill="#9fc1ff">24 calls</text>
+      <rect x="167" y="-8" width="399.20" height="16" rx="3" fill="#273e60"/>
+      <path fill="#6397ff" d="M172.07 -11h4.63v22H172.07ZM192.81 -11h4.43v22H192.81ZM198.11 -11h4.42v22H198.11ZM213.63 -11h4.43v22H213.63ZM218.95 -11h4.42v22H218.95ZM239.48 -11h4.43v22H239.48ZM244.78 -11h4.42v22H244.78ZM260.3 -11h4.43v22H260.3ZM265.61 -11h4.43v22H265.61ZM288.72 -11h4.25v22H288.72ZM309.05 -11h4.25v22H309.05ZM324.35 -11h4.24v22H324.35ZM344.68 -11h4.24v22H344.68ZM359.98 -11h4.24v22H359.98ZM382.9 -11h4.25v22H382.9ZM403.24 -11h4.24v22H403.24ZM418.53 -11h4.25v22H418.53ZM438.86 -11h4.25v22H438.86ZM454.16 -11h4.24v22H454.16ZM477.09 -11h4.24v22H477.09ZM497.42 -11h4.24v22H497.42ZM512.72 -11h4.24v22H512.72ZM533.05 -11h4.24v22H533.05ZM548.34 -11h4.25v22H548.34Z"/>
+      <path fill="#45e4c4" stroke="#0c1932" stroke-width="2.5" d="M272.66 0l5.5 -10h11l5.5 10l-5.5 10h-11ZM366.84 0l5.5 -10h11l5.5 10l-5.5 10h-11ZM461.02 0l5.5 -10h11l5.5 10l-5.5 10h-11ZM555.20 0l5.5 -10h11l5.5 10l-5.5 10h-11Z"/>
+      <text x="283.66" y="-24" text-anchor="middle" font-size="18" font-weight="bold" fill="#5bf0d3">TTFT 46.05</text>
+      <text x="1066" y="8" font-size="26" font-weight="bold" text-anchor="end">157.58</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,3156 @@
+{
+  "schema": "tile2token.model-profile.v1",
+  "topology": {
+    "scenario_name": "tinyllama-1.1b",
+    "topology": {
+      "topology_name": "h100-pcie-nominal-bf16-uncalibrated-v1",
+      "devices": [
+        {
+          "device_id": "gpu0",
+          "device_type": "GPU",
+          "group_id": "node0",
+          "gpu_model": "NVIDIA H100 PCIe"
+        },
+        {
+          "device_id": "gpu1",
+          "device_type": "GPU",
+          "group_id": "node0",
+          "gpu_model": "NVIDIA H100 PCIe"
+        }
+      ],
+      "module_bindings": [
+        {
+          "module_name": "flow_scale_up_des",
+          "module_version": "1",
+          "module_kind": "scale_up",
+          "config_profile": "default",
+          "override_params": {
+            "bandwidth_gbps": 100,
+            "latency_us": 1
+          }
+        }
+      ],
+      "domains": [
+        {
+          "domain_id": "su0",
+          "domain_type": "scale_up",
+          "member_devices": [
+            "gpu0",
+            "gpu1"
+          ],
+          "module_binding": "flow_scale_up_des",
+          "default_fidelity": "des",
+          "failure_policy": "fail_closed"
+        }
+      ],
+      "links": [
+        {
+          "src_device": "gpu0",
+          "dst_device": "gpu1",
+          "domain_id": "su0",
+          "bandwidth_gbps": 100,
+          "latency_us": 1
+        }
+      ]
+    }
+  },
+  "target": {
+    "engine_type": "vllm",
+    "engine_semantic_version": "vllm.0.6.semantic.v1",
+    "requested_features": [
+      "continuous_batching"
+    ],
+    "runtime_config": {
+      "batch_scheduler": "decode_priority",
+      "decode_message_size_bytes": 0,
+      "default_participants": [
+        "gpu1"
+      ],
+      "default_tp_degree": 1,
+      "initial_kv_tokens": 0,
+      "kv_admission_watermark": 1,
+      "kv_capacity_tokens": 65536,
+      "max_active_requests": 8,
+      "max_batch_size": 8,
+      "prefill_message_size_bytes": 0,
+      "runtime_decode_service_ps": 4139366141,
+      "runtime_prefill_service_ps": 3977777135,
+      "runtime_service_profile_id": "vllm06-cross-model-training-residual-v1"
+    },
+    "dense_execution": {
+      "attention_heads": 32,
+      "device_memory_bytes": 80000000000,
+      "device_performance_profile": {
+        "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+        "compiler_version": "vllm0.6.6.post1-installed-extension",
+        "cuda_version": "12.4",
+        "device_id": "gpu1",
+        "driver_version": "555.42.06",
+        "dtype": "bf16",
+        "engine_version": "vllm.0.6.semantic.v1",
+        "evidence": {
+          "asset_id": "scoped-d64-composition",
+          "asset_sha256": "504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+          "provenance": {
+            "allowed_claim_scope": "exploratory",
+            "calibration_level": "uncalibrated",
+            "generation_path": "Scoped D64 Attention/KV native training response + frozen primitive transfer + frozen shape-hypothesis pure matrix response; no current completion labels",
+            "source_id": "d64-source-composition:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+            "source_mode": "synthetic_trace"
+          }
+        },
+        "gpu_model": "NVIDIA H100 PCIe",
+        "model_id": "TinyLlama-1.1B-Chat-v1.0",
+        "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+        "operator_families": [
+          "act_and_mul",
+          "activation_down",
+          "attention_decode",
+          "attention_output",
+          "attention_prefill",
+          "embedding",
+          "final_fused_add_rms_norm",
+          "final_norm_lm_head",
+          "kv_cache_write",
+          "mlp_fused_add_rms_norm",
+          "norm_gate_up",
+          "norm_qkv",
+          "qkv_fused_add_rms_norm",
+          "qkv_rms_norm",
+          "rotary_embedding",
+          "sampling"
+        ],
+        "points": [
+          {
+            "compute_service_ps": 57,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "embedding",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 2000000,
+            "memory_service_ps": 2560,
+            "overlap_efficiency": 1.0,
+            "point_id": "decode-embedding-b1-m1-n2048-k2048",
+            "service_scale": 418.35937500000017
+          },
+          {
+            "compute_service_ps": 228,
+            "condition": {
+              "batch": 4,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 4,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 4,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "embedding",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 2000000,
+            "memory_service_ps": 10240,
+            "overlap_efficiency": 1.0,
+            "point_id": "decode-embedding-b4-m4-n2048-k2048",
+            "service_scale": 192.1875
+          },
+          {
+            "compute_service_ps": 4445,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "sampling",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 2000000,
+            "memory_service_ps": 80000,
+            "overlap_efficiency": 1.0,
+            "point_id": "decode-sampling-b1-m1-n2048-k2048",
+            "service_scale": 655.7999999999994
+          },
+          {
+            "compute_service_ps": 17778,
+            "condition": {
+              "batch": 4,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 4,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 4,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "sampling",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 2000000,
+            "memory_service_ps": 320000,
+            "overlap_efficiency": 1.0,
+            "point_id": "decode-sampling-b4-m4-n2048-k2048",
+            "service_scale": 173.15625000000009
+          },
+          {
+            "compute_service_ps": 7282,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 128,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "embedding",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 2000000,
+            "memory_service_ps": 327680,
+            "overlap_efficiency": 1.0,
+            "point_id": "prefill-embedding-b1-m128-n2048-k2048",
+            "service_scale": 9.912109375
+          },
+          {
+            "compute_service_ps": 29128,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 512,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "embedding",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 2000000,
+            "memory_service_ps": 1310720,
+            "overlap_efficiency": 1.0,
+            "point_id": "prefill-embedding-b1-m512-n2048-k2048",
+            "service_scale": 6.848144531250002
+          },
+          {
+            "compute_service_ps": 29128,
+            "condition": {
+              "batch": 4,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 4,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 512,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "embedding",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 2000000,
+            "memory_service_ps": 1310720,
+            "overlap_efficiency": 1.0,
+            "point_id": "prefill-embedding-b4-m512-n2048-k2048",
+            "service_scale": 6.629180908203125
+          },
+          {
+            "compute_service_ps": 87382,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1536,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "embedding",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 2000000,
+            "memory_service_ps": 3932160,
+            "overlap_efficiency": 1.0,
+            "point_id": "prefill-embedding-b1-m1536-n2048-k2048",
+            "service_scale": 6.286621093749999
+          },
+          {
+            "compute_service_ps": 116509,
+            "condition": {
+              "batch": 4,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 4,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 2048,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "embedding",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 2000000,
+            "memory_service_ps": 5242880,
+            "overlap_efficiency": 1.0,
+            "point_id": "prefill-embedding-b4-m2048-n2048-k2048",
+            "service_scale": 6.137084960937502
+          },
+          {
+            "compute_service_ps": 349526,
+            "condition": {
+              "batch": 4,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 4,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 6144,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "embedding",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 2000000,
+            "memory_service_ps": 15728640,
+            "overlap_efficiency": 1.0,
+            "point_id": "prefill-embedding-b4-m6144-n2048-k2048",
+            "service_scale": 6.023216247558593
+          },
+          {
+            "compute_service_ps": 4445,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 128,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "sampling",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 2000000,
+            "memory_service_ps": 80000,
+            "overlap_efficiency": 1.0,
+            "point_id": "prefill-sampling-b1-m128-n2048-k2048",
+            "service_scale": 629.0250000000008
+          },
+          {
+            "compute_service_ps": 4445,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 512,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "sampling",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 2000000,
+            "memory_service_ps": 80000,
+            "overlap_efficiency": 1.0,
+            "point_id": "prefill-sampling-b1-m512-n2048-k2048",
+            "service_scale": 619.4249999999998
+          },
+          {
+            "compute_service_ps": 17778,
+            "condition": {
+              "batch": 4,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 4,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 512,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "sampling",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 2000000,
+            "memory_service_ps": 320000,
+            "overlap_efficiency": 1.0,
+            "point_id": "prefill-sampling-b4-m512-n2048-k2048",
+            "service_scale": 164.84999999999982
+          },
+          {
+            "compute_service_ps": 4445,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1536,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "sampling",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 2000000,
+            "memory_service_ps": 80000,
+            "overlap_efficiency": 1.0,
+            "point_id": "prefill-sampling-b1-m1536-n2048-k2048",
+            "service_scale": 633.4124999999956
+          },
+          {
+            "compute_service_ps": 17778,
+            "condition": {
+              "batch": 4,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 4,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 2048,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "sampling",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 2000000,
+            "memory_service_ps": 320000,
+            "overlap_efficiency": 1.0,
+            "point_id": "prefill-sampling-b4-m2048-n2048-k2048",
+            "service_scale": 166.9468750000025
+          },
+          {
+            "compute_service_ps": 17778,
+            "condition": {
+              "batch": 4,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 4,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 6144,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "sampling",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 2000000,
+            "memory_service_ps": 320000,
+            "overlap_efficiency": 1.0,
+            "point_id": "prefill-sampling-b4-m6144-n2048-k2048",
+            "service_scale": 211.5562500000003
+          },
+          {
+            "compute_service_ps": 9182263,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 160,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "act_and_mul",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 160,
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-1",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 17091344,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 5632,
+              "m": 160,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "activation_down",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 160,
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-2",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 3664669,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 160,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "qkv_fused_add_rms_norm",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 160,
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-3",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 10268617,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 160,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2560,
+              "operator_family": "norm_qkv",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 160,
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-4",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 4316042,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 160,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "rotary_embedding",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 160,
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-5",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 0,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 160,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "kv_cache_write",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 160,
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 2547703,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-6",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 11111941,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "execution_signature": "tilesim.attention_workload.v1|69:attention/prefill/operator-v1/h2048/f5632/qh32/kvh4/v32000/tp1/d64/b1|0,160,160",
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 160,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "attention_prefill",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 160,
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-7",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 8678141,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 160,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "attention_output",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 160,
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-8",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 3664669,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 160,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "mlp_fused_add_rms_norm",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 160,
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-9",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 30312091,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 160,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 11264,
+              "operator_family": "norm_gate_up",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 160,
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-10",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 3664669,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 160,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "final_fused_add_rms_norm",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 160,
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-11",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 73232980,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 32000,
+              "operator_family": "final_norm_lm_head",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 160,
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-12",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 5009357,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 160,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "qkv_rms_norm",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 160,
+              "stage": "prefill",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-13",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 5611349,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "act_and_mul",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 161,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-14",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 22802834,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 5632,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "activation_down",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 161,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-15",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 2900784,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "qkv_fused_add_rms_norm",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 161,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-16",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 11367999,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2560,
+              "operator_family": "norm_qkv",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 161,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-17",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 3346670,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "rotary_embedding",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 161,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-18",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 0,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "kv_cache_write",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 161,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 2248889,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-19",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 8064816,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "execution_signature": "tilesim.attention_workload.v1|68:attention/decode/operator-v1/h2048/f5632/qh32/kvh4/v32000/tp1/d64/b1|160,161,161",
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "attention_decode",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 161,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-20",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 9462193,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "attention_output",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 161,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-21",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 2900784,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "mlp_fused_add_rms_norm",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 161,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-22",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 28061821,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 11264,
+              "operator_family": "norm_gate_up",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 161,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-23",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 2900784,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "final_fused_add_rms_norm",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 161,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-24",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 73232980,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 32000,
+              "operator_family": "final_norm_lm_head",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 161,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-25",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 3150999,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "qkv_rms_norm",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 161,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-26",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 5611349,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "act_and_mul",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 162,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-27",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 22802834,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 5632,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "activation_down",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 162,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-28",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 2900784,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "qkv_fused_add_rms_norm",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 162,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-29",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 11367999,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2560,
+              "operator_family": "norm_qkv",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 162,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-30",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 3346670,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "rotary_embedding",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 162,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-31",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 0,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "kv_cache_write",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 162,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 2248889,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-32",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 8068994,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "execution_signature": "tilesim.attention_workload.v1|68:attention/decode/operator-v1/h2048/f5632/qh32/kvh4/v32000/tp1/d64/b1|161,162,162",
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "attention_decode",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 162,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-33",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 9462193,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "attention_output",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 162,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-34",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 2900784,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "mlp_fused_add_rms_norm",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 162,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-35",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 28061821,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 11264,
+              "operator_family": "norm_gate_up",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 162,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-36",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 2900784,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "final_fused_add_rms_norm",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 162,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-37",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 73232980,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 32000,
+              "operator_family": "final_norm_lm_head",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 162,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-38",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 3150999,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "qkv_rms_norm",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 162,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-39",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 5611349,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "act_and_mul",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 163,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-40",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 22802834,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 5632,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "activation_down",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 163,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-41",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 2900784,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "qkv_fused_add_rms_norm",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 163,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-42",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 11367999,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2560,
+              "operator_family": "norm_qkv",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 163,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-43",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 3346670,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "rotary_embedding",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 163,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-44",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 0,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "kv_cache_write",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 163,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 2248889,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-45",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 8073171,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "execution_signature": "tilesim.attention_workload.v1|68:attention/decode/operator-v1/h2048/f5632/qh32/kvh4/v32000/tp1/d64/b1|162,163,163",
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "attention_decode",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 163,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-46",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 9462193,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "attention_output",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 163,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-47",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 2900784,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "mlp_fused_add_rms_norm",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 163,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-48",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 28061821,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 11264,
+              "operator_family": "norm_gate_up",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 163,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-49",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 2900784,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "final_fused_add_rms_norm",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 163,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-50",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 73232980,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 32000,
+              "operator_family": "final_norm_lm_head",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 163,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-51",
+            "service_scale": 1
+          },
+          {
+            "compute_service_ps": 3150999,
+            "condition": {
+              "batch": 1,
+              "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+              "compiler_version": "vllm0.6.6.post1-installed-extension",
+              "concurrency": 1,
+              "cuda_version": "12.4",
+              "device_id": "gpu1",
+              "driver_version": "555.42.06",
+              "dtype": "bf16",
+              "engine_version": "vllm.0.6.semantic.v1",
+              "ep": 1,
+              "gpu_model": "NVIDIA H100 PCIe",
+              "heads": 32,
+              "hidden_size": 2048,
+              "k": 2048,
+              "m": 1,
+              "model_id": "TinyLlama-1.1B-Chat-v1.0",
+              "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+              "n": 2048,
+              "operator_family": "qkv_rms_norm",
+              "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+              "sequence_length": 163,
+              "stage": "decode",
+              "tp": 1
+            },
+            "launch_overhead_ps": 0,
+            "memory_service_ps": 0,
+            "overlap_efficiency": 1,
+            "point_id": "d64-complete-native-52",
+            "service_scale": 1
+          }
+        ],
+        "portable_copy_bandwidth_gbps": 2000,
+        "portable_launch_overhead_ps": 2000000,
+        "portable_memory_bandwidth_gbps": 2000,
+        "portable_peak_tflops": 800,
+        "profile_id": "cross-model-device-TinyLlama-1.1B-Chat-v1.0|d64:complete:504cf6dd054e",
+        "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13",
+        "schema_version": "tilesim.device-performance.profile.v1",
+        "stages": [
+          "decode",
+          "prefill"
+        ]
+      },
+      "device_profile_environment": {
+        "calibration_basis": "cross-model-training-gpu-services-and-modelled-resource-shares-v1|d64-complete:complete:504cf6dd054eed89bf179b19075b4f4af1d3fb40669ea023b3c8aecdc8676eb4",
+        "compiler_version": "vllm0.6.6.post1-installed-extension",
+        "cuda_version": "12.4",
+        "device_id": "gpu1",
+        "driver_version": "555.42.06",
+        "dtype": "bf16",
+        "engine_version": "vllm.0.6.semantic.v1",
+        "gpu_model": "NVIDIA H100 PCIe",
+        "model_id": "TinyLlama-1.1B-Chat-v1.0",
+        "model_version": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+        "runtime_version": "torch2.5.1+cu124/vllm0.6.6.post1/python3.12.13"
+      },
+      "device_profile_id": "h100-pcie-nominal-bf16-uncalibrated-v1",
+      "device_profile_scope_policy": "matching_only",
+      "element_bytes": 2,
+      "head_dim": 64,
+      "hidden_size": 2048,
+      "intermediate_size": 5632,
+      "kernel_efficiency": {
+        "attention_tile_q": 64,
+        "calibration_basis": "portable-kernel-v3:114:48:0.75:0.80000000000000004:64:128:32:64:memory-saturation:28:gemv:activation_down:0:gemv:attention_output:0:gemv:final_norm_lm_head:0:gemv:norm_gate_up:0:gemv:norm_qkv:1",
+        "compute_efficiency": 0.75,
+        "compute_units": 114,
+        "curves": [
+          {
+            "key": "norm_gate_up/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 176947200,
+                "service_scale": 0.8987935384114584,
+                "size": 128
+              },
+              {
+                "reference_service_ps": 180551680,
+                "service_scale": 1.6413860009499777,
+                "size": 192
+              }
+            ],
+            "source": "h100-pcie-bf16-gate-up-microbenchmark-sha256:89d7b1cf53a4ad610e22a895f70ab9993b2c2db12205a6b3a4393edef776c86c-m128_192"
+          },
+          {
+            "key": "norm_gate_up/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 182353920,
+                "service_scale": 0.9623374150662624,
+                "size": 224
+              },
+              {
+                "reference_service_ps": 184156160,
+                "service_scale": 0.958306254865436,
+                "size": 256
+              }
+            ],
+            "source": "h100-pcie-bf16-gate-up-microbenchmark-sha256:89d7b1cf53a4ad610e22a895f70ab9993b2c2db12205a6b3a4393edef776c86c-m224_256"
+          },
+          {
+            "key": "norm_gate_up/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 185057280,
+                "service_scale": 2.3689908335408365,
+                "size": 272
+              },
+              {
+                "reference_service_ps": 191365120,
+                "service_scale": 2.332028950730415,
+                "size": 384
+              }
+            ],
+            "source": "h100-pcie-bf16-gate-up-microbenchmark-sha256:89d7b1cf53a4ad610e22a895f70ab9993b2c2db12205a6b3a4393edef776c86c-m272_384"
+          },
+          {
+            "key": "final_norm_lm_head/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 681441280,
+                "service_scale": 0.8517050801501195,
+                "size": 1
+              }
+            ],
+            "source": "vllm06-real-m344_m464-final-norm-plus-lm-head"
+          },
+          {
+            "key": "norm_qkv/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 24166400,
+                "service_scale": 1.5139910903450366,
+                "size": 344
+              },
+              {
+                "reference_service_ps": 24248320,
+                "service_scale": 1.511422823754977,
+                "size": 352
+              },
+              {
+                "reference_service_ps": 24330240,
+                "service_scale": 1.5144968331003485,
+                "size": 360
+              },
+              {
+                "reference_service_ps": 24412160,
+                "service_scale": 1.501229305395344,
+                "size": 368
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:111043342363f74f,b8554effdd84fae3,844aa74b7d19bc42,f09fb6fcf89eba73"
+          },
+          {
+            "key": "norm_qkv/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 24494080,
+                "service_scale": 1.183825409475036,
+                "size": 376
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:7648bb07825c60b7"
+          },
+          {
+            "key": "norm_qkv/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 33470546,
+                "service_scale": 1.3859253617024525,
+                "size": 400
+              },
+              {
+                "reference_service_ps": 33470546,
+                "service_scale": 1.3824414883632745,
+                "size": 416
+              },
+              {
+                "reference_service_ps": 33470546,
+                "service_scale": 1.3985612049130343,
+                "size": 448
+              },
+              {
+                "reference_service_ps": 33470546,
+                "service_scale": 1.4101310789150896,
+                "size": 464
+              },
+              {
+                "reference_service_ps": 33470546,
+                "service_scale": 1.3952139122131872,
+                "size": 480
+              },
+              {
+                "reference_service_ps": 33470546,
+                "service_scale": 1.406967316449343,
+                "size": 512
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:75cf640fe9e10c5b,c09c11b993311602,0f3b913c7055c2de,81222b09e76100a7,76bd97391ae93b91,db528f9b93b38b09"
+          },
+          {
+            "key": "attention_output/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 22313698,
+                "service_scale": 1.2103359751741476,
+                "size": 344
+              },
+              {
+                "reference_service_ps": 22313698,
+                "service_scale": 1.207719068862031,
+                "size": 352
+              },
+              {
+                "reference_service_ps": 22313698,
+                "service_scale": 1.2124391035497568,
+                "size": 360
+              },
+              {
+                "reference_service_ps": 22313698,
+                "service_scale": 1.2140236523259007,
+                "size": 368
+              },
+              {
+                "reference_service_ps": 22313698,
+                "service_scale": 1.2053182373830256,
+                "size": 376
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:111043342363f74f,b8554effdd84fae3,844aa74b7d19bc42,f09fb6fcf89eba73,7648bb07825c60b7"
+          },
+          {
+            "key": "attention_output/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 22313698,
+                "service_scale": 1.5696764254085414,
+                "size": 400
+              },
+              {
+                "reference_service_ps": 22313698,
+                "service_scale": 1.5205105978271407,
+                "size": 416
+              },
+              {
+                "reference_service_ps": 22313698,
+                "service_scale": 1.3862673054013726,
+                "size": 448
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:75cf640fe9e10c5b,c09c11b993311602,0f3b913c7055c2de"
+          },
+          {
+            "key": "attention_output/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 22313698,
+                "service_scale": 1.3717710849311355,
+                "size": 464
+              },
+              {
+                "reference_service_ps": 22313698,
+                "service_scale": 1.3257295393810815,
+                "size": 480
+              },
+              {
+                "reference_service_ps": 22313698,
+                "service_scale": 1.3120480010593878,
+                "size": 512
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:81222b09e76100a7,76bd97391ae93b91,db528f9b93b38b09"
+          },
+          {
+            "key": "activation_down/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 117943829,
+                "service_scale": 1.1861987406612977,
+                "size": 344
+              },
+              {
+                "reference_service_ps": 117943829,
+                "service_scale": 1.1891535370500086,
+                "size": 352
+              },
+              {
+                "reference_service_ps": 117943829,
+                "service_scale": 1.1987573823322772,
+                "size": 360
+              },
+              {
+                "reference_service_ps": 117943829,
+                "service_scale": 1.1905691624975625,
+                "size": 368
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:111043342363f74f,b8554effdd84fae3,844aa74b7d19bc42,f09fb6fcf89eba73"
+          },
+          {
+            "key": "activation_down/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 117943829,
+                "service_scale": 1.072080252710805,
+                "size": 376
+              },
+              {
+                "reference_service_ps": 117943829,
+                "service_scale": 1.1651030448207196,
+                "size": 400
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:7648bb07825c60b7,75cf640fe9e10c5b"
+          },
+          {
+            "key": "activation_down/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 117943829,
+                "service_scale": 1.1636898418338248,
+                "size": 416
+              },
+              {
+                "reference_service_ps": 117943829,
+                "service_scale": 1.1949199018409733,
+                "size": 448
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:c09c11b993311602,0f3b913c7055c2de"
+          },
+          {
+            "key": "activation_down/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 117943829,
+                "service_scale": 1.1898702825974652,
+                "size": 464
+              },
+              {
+                "reference_service_ps": 117943829,
+                "service_scale": 1.184705596472659,
+                "size": 480
+              },
+              {
+                "reference_service_ps": 117943829,
+                "service_scale": 1.2002211541854264,
+                "size": 512
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:81222b09e76100a7,76bd97391ae93b91,db528f9b93b38b09"
+          },
+          {
+            "key": "norm_gate_up/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 211980125,
+                "service_scale": 1.3032021954214539,
+                "size": 400
+              },
+              {
+                "reference_service_ps": 211980125,
+                "service_scale": 1.2774378190947315,
+                "size": 416
+              },
+              {
+                "reference_service_ps": 211980125,
+                "service_scale": 1.286144666358967,
+                "size": 448
+              },
+              {
+                "reference_service_ps": 234293822,
+                "service_scale": 1.1790294727812818,
+                "size": 464
+              },
+              {
+                "reference_service_ps": 234293822,
+                "service_scale": 1.1779999352388266,
+                "size": 480
+              },
+              {
+                "reference_service_ps": 234293822,
+                "service_scale": 1.191830096874806,
+                "size": 512
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:75cf640fe9e10c5b,c09c11b993311602,0f3b913c7055c2de,81222b09e76100a7,76bd97391ae93b91,db528f9b93b38b09"
+          },
+          {
+            "key": "attention/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1/b1",
+            "points": [
+              {
+                "reference_service_ps": 3522560,
+                "service_scale": 6.260747054090533,
+                "size": 344
+              },
+              {
+                "reference_service_ps": 3604480,
+                "service_scale": 6.138749556107957,
+                "size": 352
+              },
+              {
+                "reference_service_ps": 3686400,
+                "service_scale": 6.025875031001985,
+                "size": 360
+              },
+              {
+                "reference_service_ps": 3768320,
+                "service_scale": 5.860929311432455,
+                "size": 368
+              },
+              {
+                "reference_service_ps": 3850240,
+                "service_scale": 5.64300629867971,
+                "size": 376
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:111043342363f74f,b8554effdd84fae3,844aa74b7d19bc42,f09fb6fcf89eba73,7648bb07825c60b7"
+          },
+          {
+            "key": "attention/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1/b1",
+            "points": [
+              {
+                "reference_service_ps": 4096000,
+                "service_scale": 5.738882882254463,
+                "size": 400
+              },
+              {
+                "reference_service_ps": 4259840,
+                "service_scale": 5.547919640174279,
+                "size": 416
+              },
+              {
+                "reference_service_ps": 4587520,
+                "service_scale": 5.188548808195153,
+                "size": 448
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:75cf640fe9e10c5b,c09c11b993311602,0f3b913c7055c2de"
+          },
+          {
+            "key": "attention/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1/b1",
+            "points": [
+              {
+                "reference_service_ps": 4751360,
+                "service_scale": 5.4110672673568345,
+                "size": 464
+              },
+              {
+                "reference_service_ps": 4915200,
+                "service_scale": 5.214160737537203,
+                "size": 480
+              },
+              {
+                "reference_service_ps": 5242880,
+                "service_scale": 4.952594212123326,
+                "size": 512
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:81222b09e76100a7,76bd97391ae93b91,db528f9b93b38b09"
+          },
+          {
+            "key": "qkv_rms_norm/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 3082240,
+                "service_scale": 1.209127591807072,
+                "size": 344
+              },
+              {
+                "reference_service_ps": 3153920,
+                "service_scale": 1.2505299527481448,
+                "size": 352
+              },
+              {
+                "reference_service_ps": 3225600,
+                "service_scale": 1.2796179669784584,
+                "size": 360
+              },
+              {
+                "reference_service_ps": 3297280,
+                "service_scale": 1.254367236024845,
+                "size": 368
+              },
+              {
+                "reference_service_ps": 3368960,
+                "service_scale": 1.2597942476525192,
+                "size": 376
+              },
+              {
+                "reference_service_ps": 3584000,
+                "service_scale": 1.3762954400510203,
+                "size": 400
+              },
+              {
+                "reference_service_ps": 3727360,
+                "service_scale": 1.3139949301535523,
+                "size": 416
+              },
+              {
+                "reference_service_ps": 4014080,
+                "service_scale": 1.2167349501184401,
+                "size": 448
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:111043342363f74f,b8554effdd84fae3,844aa74b7d19bc42,f09fb6fcf89eba73,7648bb07825c60b7,75cf640fe9e10c5b,c09c11b993311602,0f3b913c7055c2de"
+          },
+          {
+            "key": "qkv_rms_norm/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 4157440,
+                "service_scale": 1.2631571351600988,
+                "size": 464
+              },
+              {
+                "reference_service_ps": 4300800,
+                "service_scale": 1.2339149526998305,
+                "size": 480
+              },
+              {
+                "reference_service_ps": 4587520,
+                "service_scale": 1.2019176872409119,
+                "size": 512
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:81222b09e76100a7,76bd97391ae93b91,db528f9b93b38b09"
+          },
+          {
+            "key": "mlp_rms_norm/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 3082240,
+                "service_scale": 1.209127591807072,
+                "size": 344
+              },
+              {
+                "reference_service_ps": 3153920,
+                "service_scale": 1.2505299527481448,
+                "size": 352
+              },
+              {
+                "reference_service_ps": 3225600,
+                "service_scale": 1.2796179669784584,
+                "size": 360
+              },
+              {
+                "reference_service_ps": 3297280,
+                "service_scale": 1.254367236024845,
+                "size": 368
+              },
+              {
+                "reference_service_ps": 3368960,
+                "service_scale": 1.2597942476525192,
+                "size": 376
+              },
+              {
+                "reference_service_ps": 3584000,
+                "service_scale": 1.3762954400510203,
+                "size": 400
+              },
+              {
+                "reference_service_ps": 3727360,
+                "service_scale": 1.3139949301535523,
+                "size": 416
+              },
+              {
+                "reference_service_ps": 4014080,
+                "service_scale": 1.2167349501184401,
+                "size": 448
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:111043342363f74f,b8554effdd84fae3,844aa74b7d19bc42,f09fb6fcf89eba73,7648bb07825c60b7,75cf640fe9e10c5b,c09c11b993311602,0f3b913c7055c2de"
+          },
+          {
+            "key": "mlp_rms_norm/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 4157440,
+                "service_scale": 1.2631571351600988,
+                "size": 464
+              },
+              {
+                "reference_service_ps": 4300800,
+                "service_scale": 1.2339149526998305,
+                "size": 480
+              },
+              {
+                "reference_service_ps": 4587520,
+                "service_scale": 1.2019176872409119,
+                "size": 512
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:81222b09e76100a7,76bd97391ae93b91,db528f9b93b38b09"
+          },
+          {
+            "key": "rotary_embedding/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 3522560,
+                "service_scale": 1.2150558522373336,
+                "size": 344
+              },
+              {
+                "reference_service_ps": 3604480,
+                "service_scale": 1.2597022118506493,
+                "size": 352
+              },
+              {
+                "reference_service_ps": 3686400,
+                "service_scale": 1.248130192832341,
+                "size": 360
+              },
+              {
+                "reference_service_ps": 3768320,
+                "service_scale": 1.2373740628639363,
+                "size": 368
+              },
+              {
+                "reference_service_ps": 3850240,
+                "service_scale": 1.2092845418170597,
+                "size": 376
+              },
+              {
+                "reference_service_ps": 4096000,
+                "service_scale": 1.0748116629464284,
+                "size": 400
+              },
+              {
+                "reference_service_ps": 4259840,
+                "service_scale": 1.0221544202867443,
+                "size": 416
+              },
+              {
+                "reference_service_ps": 4587520,
+                "service_scale": 0.9641297009526468,
+                "size": 448
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:111043342363f74f,b8554effdd84fae3,844aa74b7d19bc42,f09fb6fcf89eba73,7648bb07825c60b7,75cf640fe9e10c5b,c09c11b993311602,0f3b913c7055c2de"
+          },
+          {
+            "key": "rotary_embedding/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 4751360,
+                "service_scale": 1.1721230492803263,
+                "size": 464
+              },
+              {
+                "reference_service_ps": 4915200,
+                "service_scale": 1.1488705589657733,
+                "size": 480
+              },
+              {
+                "reference_service_ps": 5242880,
+                "service_scale": 1.1806147439139232,
+                "size": 512
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:81222b09e76100a7,76bd97391ae93b91,db528f9b93b38b09"
+          },
+          {
+            "key": "kv_cache_write/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 440320,
+                "service_scale": 3.0784429505813966,
+                "size": 344
+              },
+              {
+                "reference_service_ps": 450560,
+                "service_scale": 3.1784255783279214,
+                "size": 352
+              },
+              {
+                "reference_service_ps": 460800,
+                "service_scale": 3.2192460317460316,
+                "size": 360
+              },
+              {
+                "reference_service_ps": 471040,
+                "service_scale": 3.212344720496895,
+                "size": 368
+              },
+              {
+                "reference_service_ps": 481280,
+                "service_scale": 3.080030632598783,
+                "size": 376
+              },
+              {
+                "reference_service_ps": 512000,
+                "service_scale": 2.9465680803571432,
+                "size": 400
+              },
+              {
+                "reference_service_ps": 532480,
+                "service_scale": 2.8676462697458796,
+                "size": 416
+              },
+              {
+                "reference_service_ps": 573440,
+                "service_scale": 2.6904047751913245,
+                "size": 448
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:111043342363f74f,b8554effdd84fae3,844aa74b7d19bc42,f09fb6fcf89eba73,7648bb07825c60b7,75cf640fe9e10c5b,c09c11b993311602,0f3b913c7055c2de"
+          },
+          {
+            "key": "kv_cache_write/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 593920,
+                "service_scale": 3.2810455472598528,
+                "size": 464
+              },
+              {
+                "reference_service_ps": 614400,
+                "service_scale": 3.320428757440477,
+                "size": 480
+              },
+              {
+                "reference_service_ps": 655360,
+                "service_scale": 3.250612531389509,
+                "size": 512
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:81222b09e76100a7,76bd97391ae93b91,db528f9b93b38b09"
+          },
+          {
+            "key": "act_and_mul/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 24437760,
+                "service_scale": 1.1727124043166923,
+                "size": 344
+              },
+              {
+                "reference_service_ps": 25006080,
+                "service_scale": 1.1577541484768048,
+                "size": 352
+              },
+              {
+                "reference_service_ps": 25574400,
+                "service_scale": 1.168047232500358,
+                "size": 360
+              },
+              {
+                "reference_service_ps": 26142720,
+                "service_scale": 1.1544145258904088,
+                "size": 368
+              },
+              {
+                "reference_service_ps": 26711040,
+                "service_scale": 1.1363198780087078,
+                "size": 376
+              },
+              {
+                "reference_service_ps": 28416000,
+                "service_scale": 1.164223375160875,
+                "size": 400
+              },
+              {
+                "reference_service_ps": 29552640,
+                "service_scale": 1.1505365631342195,
+                "size": 416
+              },
+              {
+                "reference_service_ps": 31825920,
+                "service_scale": 1.1332463332672595,
+                "size": 448
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:111043342363f74f,b8554effdd84fae3,844aa74b7d19bc42,f09fb6fcf89eba73,7648bb07825c60b7,75cf640fe9e10c5b,c09c11b993311602,0f3b913c7055c2de"
+          },
+          {
+            "key": "act_and_mul/prefill/operator-v1/h3584/f18944/qh28/kvh4/v152064/tp1",
+            "points": [
+              {
+                "reference_service_ps": 32962560,
+                "service_scale": 1.3665818344899705,
+                "size": 464
+              },
+              {
+                "reference_service_ps": 34099200,
+                "service_scale": 1.3553459989006862,
+                "size": 480
+              },
+              {
+                "reference_service_ps": 36372480,
+                "service_scale": 1.3077793587742315,
+                "size": 512
+              }
+            ],
+            "source": "vllm06-h100-pcie-bf16-real-profiler-sha256:81222b09e76100a7,76bd97391ae93b91,db528f9b93b38b09"
+          }
+        ],
+        "gemv_max_rows_by_operation": {
+          "activation_down": 0,
+          "attention_output": 0,
+          "final_norm_lm_head": 0,
+          "norm_gate_up": 0,
+          "norm_qkv": 1
+        },
+        "memory_efficiency": 0.8,
+        "memory_saturation_blocks": 28,
+        "scalar_tflops": 48,
+        "schema_version": "tilesim.kernel_efficiency.v1",
+        "target_launch_ps": 2000000,
+        "target_memory_GBps": 2000,
+        "target_peak_tflops": 800,
+        "target_profile_id": "h100-pcie-nominal-bf16-uncalibrated-v1",
+        "tile_k": 32,
+        "tile_m": 64,
+        "tile_n": 128
+      },
+      "kv_capacity_bytes_per_rank": 34359738368,
+      "kv_heads": 4,
+      "launch_overhead_ps": 2000000,
+      "layers": 22,
+      "memory_bandwidth_GBps": 2000,
+      "model_execution_layout": "vllm06_explicit_kernel_boundaries_v1",
+      "model_id": "TinyLlama-1.1B-Chat-v1.0",
+      "model_revision": "fe8a4ea1ffedaf415f4da2f062534de366a451e6",
+      "peak_tflops": 800,
+      "prefill_kernel_layout": "vllm06_eager_bf16_v1",
+      "schema_version": "tilesim.dense_execution.v1",
+      "vocab_size": 32000
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "trace_name": "prototype-small-dense",
+  "mode": "replay",
+  "runtime_config": {
+    "kv_capacity_tokens": 65536,
+    "initial_kv_tokens": 0,
+    "max_active_requests": 8,
+    "max_batch_size": 4,
+    "batch_scheduler": "decode_priority",
+    "kv_page_size_tokens": 64,
+    "kv_fragmentation_overhead": 0,
+    "kv_admission_watermark": 1,
+    "long_context_threshold_tokens": 512,
+    "decode_penalty_per_threshold": 0.25,
+    "default_tp_degree": 2,
+    "default_participants": [
+      "gpu0",
+      "gpu1"
+    ],
+    "prefill_collective_type": "AllGather",
+    "decode_collective_type": "AllReduce",
+    "prefill_message_size_bytes": 0,
+    "decode_message_size_bytes": 0,
+    "kv_tokens_per_prompt_token": 1,
+    "min_kv_tokens_per_request": 256
+  },
+  "requests": [
+    {
+      "request_id": "req000",
+      "model_id": "cpu-prototype-dense",
+      "arrival_time_ps": 0,
+      "prompt_tokens": 16,
+      "decode_tokens": 4,
+      "priority_class": 0,
+      "burst_id": "steady"
+    }
+  ],
+  "engine_type": "vllm",
+  "engine_semantic_version": "vllm.0.6.semantic.v1",
+  "requested_features": [
+    "continuous_batching"
+  ],
+  "trace_provenance": {
+    "source_mode": "synthetic_trace",
+    "calibration_level": "uncalibrated",
+    "allowed_claim_scope": "exploratory",
+    "source_id": "synthetic://platform-prototype-small-dense",
+    "generation_path": "dense_execution.v1",
+    "notes": [
+      "Explicit reduced Dense structure for CPU mechanism demonstration; not an actual Llama model or hardware measurement."
+    ]
+  },
+  "dense_execution": {
+    "schema_version": "tilesim.dense_execution.v1",
+    "model_id": "cpu-prototype-dense",
+    "model_revision": "small-2-layer-64-hidden-v1",
+    "layers": 2,
+    "hidden_size": 64,
+    "intermediate_size": 128,
+    "attention_heads": 4,
+    "kv_heads": 2,
+    "vocab_size": 256,
+    "element_bytes": 2,
+    "device_profile_id": "declared-100TF-2000GBps-uncalibrated-v1",
+    "peak_tflops": 100,
+    "memory_bandwidth_GBps": 2000,
+    "launch_overhead_ps": 2000000,
+    "device_memory_bytes": 85899345920,
+    "kv_capacity_bytes_per_rank": 34359738368
+  }
+}

@@ -1,0 +1,2216 @@
+{
+  "topology": {
+    "devices": [
+      {
+        "device_id": "gpu0",
+        "device_type": "GPU",
+        "gpu_model": "GH200",
+        "group_id": "node0"
+      },
+      {
+        "device_id": "gpu1",
+        "device_type": "GPU",
+        "gpu_model": "GH200",
+        "group_id": "node0"
+      },
+      {
+        "device_id": "gpu2",
+        "device_type": "GPU",
+        "gpu_model": "GH200",
+        "group_id": "node0"
+      },
+      {
+        "device_id": "gpu3",
+        "device_type": "GPU",
+        "gpu_model": "GH200",
+        "group_id": "node0"
+      },
+      {
+        "device_id": "gpu4",
+        "device_type": "GPU",
+        "gpu_model": "GH200",
+        "group_id": "node1"
+      },
+      {
+        "device_id": "gpu5",
+        "device_type": "GPU",
+        "gpu_model": "GH200",
+        "group_id": "node1"
+      },
+      {
+        "device_id": "gpu6",
+        "device_type": "GPU",
+        "gpu_model": "GH200",
+        "group_id": "node1"
+      },
+      {
+        "device_id": "gpu7",
+        "device_type": "GPU",
+        "gpu_model": "GH200",
+        "group_id": "node1"
+      },
+      {
+        "device_id": "gpu8",
+        "device_type": "GPU",
+        "gpu_model": "GH200",
+        "group_id": "node2"
+      },
+      {
+        "device_id": "gpu9",
+        "device_type": "GPU",
+        "gpu_model": "GH200",
+        "group_id": "node2"
+      },
+      {
+        "device_id": "gpu10",
+        "device_type": "GPU",
+        "gpu_model": "GH200",
+        "group_id": "node2"
+      },
+      {
+        "device_id": "gpu11",
+        "device_type": "GPU",
+        "gpu_model": "GH200",
+        "group_id": "node2"
+      },
+      {
+        "device_id": "gpu12",
+        "device_type": "GPU",
+        "gpu_model": "GH200",
+        "group_id": "node3"
+      },
+      {
+        "device_id": "gpu13",
+        "device_type": "GPU",
+        "gpu_model": "GH200",
+        "group_id": "node3"
+      },
+      {
+        "device_id": "gpu14",
+        "device_type": "GPU",
+        "gpu_model": "GH200",
+        "group_id": "node3"
+      },
+      {
+        "device_id": "gpu15",
+        "device_type": "GPU",
+        "gpu_model": "GH200",
+        "group_id": "node3"
+      },
+      {
+        "device_id": "nic0-0",
+        "device_type": "SWITCH",
+        "group_id": "node0"
+      },
+      {
+        "device_id": "nic0-1",
+        "device_type": "SWITCH",
+        "group_id": "node0"
+      },
+      {
+        "device_id": "nic1-0",
+        "device_type": "SWITCH",
+        "group_id": "node1"
+      },
+      {
+        "device_id": "nic1-1",
+        "device_type": "SWITCH",
+        "group_id": "node1"
+      },
+      {
+        "device_id": "nic2-0",
+        "device_type": "SWITCH",
+        "group_id": "node2"
+      },
+      {
+        "device_id": "nic2-1",
+        "device_type": "SWITCH",
+        "group_id": "node2"
+      },
+      {
+        "device_id": "nic3-0",
+        "device_type": "SWITCH",
+        "group_id": "node3"
+      },
+      {
+        "device_id": "nic3-1",
+        "device_type": "SWITCH",
+        "group_id": "node3"
+      },
+      {
+        "device_id": "slingshot",
+        "device_type": "SWITCH",
+        "group_id": "fabric"
+      }
+    ],
+    "domains": [
+      {
+        "default_fidelity": "des",
+        "domain_id": "scale_out",
+        "domain_type": "scale_out",
+        "failure_policy": "fail_closed",
+        "member_devices": [
+          "gpu0",
+          "gpu1",
+          "gpu2",
+          "gpu3",
+          "gpu4",
+          "gpu5",
+          "gpu6",
+          "gpu7",
+          "gpu8",
+          "gpu9",
+          "gpu10",
+          "gpu11",
+          "gpu12",
+          "gpu13",
+          "gpu14",
+          "gpu15",
+          "nic0-0",
+          "nic0-1",
+          "nic1-0",
+          "nic1-1",
+          "nic2-0",
+          "nic2-1",
+          "nic3-0",
+          "nic3-1",
+          "slingshot"
+        ],
+        "module_binding": "flow_scale_out_des"
+      },
+      {
+        "default_fidelity": "des",
+        "domain_id": "scale_up",
+        "domain_type": "scale_up",
+        "failure_policy": "fail_closed",
+        "member_devices": [
+          "gpu0",
+          "gpu1",
+          "gpu2",
+          "gpu3",
+          "gpu4",
+          "gpu5",
+          "gpu6",
+          "gpu7",
+          "gpu8",
+          "gpu9",
+          "gpu10",
+          "gpu11",
+          "gpu12",
+          "gpu13",
+          "gpu14",
+          "gpu15"
+        ],
+        "module_binding": "flow_scale_up_des"
+      }
+    ],
+    "links": [
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu1",
+        "latency_us": 1,
+        "src_device": "gpu0"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu0",
+        "latency_us": 1,
+        "src_device": "gpu1"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu2",
+        "latency_us": 1,
+        "src_device": "gpu0"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu0",
+        "latency_us": 1,
+        "src_device": "gpu2"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu3",
+        "latency_us": 1,
+        "src_device": "gpu0"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu0",
+        "latency_us": 1,
+        "src_device": "gpu3"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu2",
+        "latency_us": 1,
+        "src_device": "gpu1"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu1",
+        "latency_us": 1,
+        "src_device": "gpu2"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu3",
+        "latency_us": 1,
+        "src_device": "gpu1"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu1",
+        "latency_us": 1,
+        "src_device": "gpu3"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu3",
+        "latency_us": 1,
+        "src_device": "gpu2"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu2",
+        "latency_us": 1,
+        "src_device": "gpu3"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu5",
+        "latency_us": 1,
+        "src_device": "gpu4"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu4",
+        "latency_us": 1,
+        "src_device": "gpu5"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu6",
+        "latency_us": 1,
+        "src_device": "gpu4"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu4",
+        "latency_us": 1,
+        "src_device": "gpu6"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu7",
+        "latency_us": 1,
+        "src_device": "gpu4"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu4",
+        "latency_us": 1,
+        "src_device": "gpu7"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu6",
+        "latency_us": 1,
+        "src_device": "gpu5"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu5",
+        "latency_us": 1,
+        "src_device": "gpu6"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu7",
+        "latency_us": 1,
+        "src_device": "gpu5"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu5",
+        "latency_us": 1,
+        "src_device": "gpu7"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu7",
+        "latency_us": 1,
+        "src_device": "gpu6"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu6",
+        "latency_us": 1,
+        "src_device": "gpu7"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu9",
+        "latency_us": 1,
+        "src_device": "gpu8"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu8",
+        "latency_us": 1,
+        "src_device": "gpu9"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu10",
+        "latency_us": 1,
+        "src_device": "gpu8"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu8",
+        "latency_us": 1,
+        "src_device": "gpu10"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu11",
+        "latency_us": 1,
+        "src_device": "gpu8"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu8",
+        "latency_us": 1,
+        "src_device": "gpu11"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu10",
+        "latency_us": 1,
+        "src_device": "gpu9"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu9",
+        "latency_us": 1,
+        "src_device": "gpu10"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu11",
+        "latency_us": 1,
+        "src_device": "gpu9"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu9",
+        "latency_us": 1,
+        "src_device": "gpu11"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu11",
+        "latency_us": 1,
+        "src_device": "gpu10"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu10",
+        "latency_us": 1,
+        "src_device": "gpu11"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu13",
+        "latency_us": 1,
+        "src_device": "gpu12"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu12",
+        "latency_us": 1,
+        "src_device": "gpu13"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu14",
+        "latency_us": 1,
+        "src_device": "gpu12"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu12",
+        "latency_us": 1,
+        "src_device": "gpu14"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu15",
+        "latency_us": 1,
+        "src_device": "gpu12"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu12",
+        "latency_us": 1,
+        "src_device": "gpu15"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu14",
+        "latency_us": 1,
+        "src_device": "gpu13"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu13",
+        "latency_us": 1,
+        "src_device": "gpu14"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu15",
+        "latency_us": 1,
+        "src_device": "gpu13"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu13",
+        "latency_us": 1,
+        "src_device": "gpu15"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu15",
+        "latency_us": 1,
+        "src_device": "gpu14"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_up",
+        "dst_device": "gpu14",
+        "latency_us": 1,
+        "src_device": "gpu15"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_out",
+        "dst_device": "nic0-0",
+        "latency_us": 0.25,
+        "src_device": "gpu0"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_out",
+        "dst_device": "nic0-1",
+        "latency_us": 0.25,
+        "src_device": "gpu1"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_out",
+        "dst_device": "nic0-0",
+        "latency_us": 0.25,
+        "src_device": "gpu2"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_out",
+        "dst_device": "nic0-1",
+        "latency_us": 0.25,
+        "src_device": "gpu3"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_out",
+        "dst_device": "nic1-0",
+        "latency_us": 0.25,
+        "src_device": "gpu4"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_out",
+        "dst_device": "nic1-1",
+        "latency_us": 0.25,
+        "src_device": "gpu5"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_out",
+        "dst_device": "nic1-0",
+        "latency_us": 0.25,
+        "src_device": "gpu6"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_out",
+        "dst_device": "nic1-1",
+        "latency_us": 0.25,
+        "src_device": "gpu7"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_out",
+        "dst_device": "nic2-0",
+        "latency_us": 0.25,
+        "src_device": "gpu8"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_out",
+        "dst_device": "nic2-1",
+        "latency_us": 0.25,
+        "src_device": "gpu9"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_out",
+        "dst_device": "nic2-0",
+        "latency_us": 0.25,
+        "src_device": "gpu10"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_out",
+        "dst_device": "nic2-1",
+        "latency_us": 0.25,
+        "src_device": "gpu11"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_out",
+        "dst_device": "nic3-0",
+        "latency_us": 0.25,
+        "src_device": "gpu12"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_out",
+        "dst_device": "nic3-1",
+        "latency_us": 0.25,
+        "src_device": "gpu13"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_out",
+        "dst_device": "nic3-0",
+        "latency_us": 0.25,
+        "src_device": "gpu14"
+      },
+      {
+        "bandwidth_gbps": 3600,
+        "domain_id": "scale_out",
+        "dst_device": "nic3-1",
+        "latency_us": 0.25,
+        "src_device": "gpu15"
+      },
+      {
+        "bandwidth_gbps": 200,
+        "domain_id": "scale_out",
+        "dst_device": "slingshot",
+        "latency_us": 1.75,
+        "src_device": "nic0-0"
+      },
+      {
+        "bandwidth_gbps": 200,
+        "domain_id": "scale_out",
+        "dst_device": "slingshot",
+        "latency_us": 1.75,
+        "src_device": "nic0-1"
+      },
+      {
+        "bandwidth_gbps": 200,
+        "domain_id": "scale_out",
+        "dst_device": "slingshot",
+        "latency_us": 1.75,
+        "src_device": "nic1-0"
+      },
+      {
+        "bandwidth_gbps": 200,
+        "domain_id": "scale_out",
+        "dst_device": "slingshot",
+        "latency_us": 1.75,
+        "src_device": "nic1-1"
+      },
+      {
+        "bandwidth_gbps": 200,
+        "domain_id": "scale_out",
+        "dst_device": "slingshot",
+        "latency_us": 1.75,
+        "src_device": "nic2-0"
+      },
+      {
+        "bandwidth_gbps": 200,
+        "domain_id": "scale_out",
+        "dst_device": "slingshot",
+        "latency_us": 1.75,
+        "src_device": "nic2-1"
+      },
+      {
+        "bandwidth_gbps": 200,
+        "domain_id": "scale_out",
+        "dst_device": "slingshot",
+        "latency_us": 1.75,
+        "src_device": "nic3-0"
+      },
+      {
+        "bandwidth_gbps": 200,
+        "domain_id": "scale_out",
+        "dst_device": "slingshot",
+        "latency_us": 1.75,
+        "src_device": "nic3-1"
+      }
+    ],
+    "module_bindings": [
+      {
+        "config_profile": "default",
+        "module_kind": "scale_out",
+        "module_name": "flow_scale_out_des",
+        "module_version": "1",
+        "override_params": {
+          "bandwidth_gbps": 200,
+          "latency_us": 4
+        }
+      },
+      {
+        "config_profile": "default",
+        "module_kind": "scale_up",
+        "module_name": "flow_scale_up_des",
+        "module_version": "1",
+        "override_params": {
+          "bandwidth_gbps": 3600,
+          "latency_us": 1
+        }
+      }
+    ],
+    "topology_name": "nodes-with-2-active-nics"
+  },
+  "assignment_seed": "atlahs-transport-cadence-v1",
+  "cadence_ps": {
+    "Simple": [
+      1884786,
+      2112006,
+      2228736,
+      2336120,
+      2402686,
+      2448081,
+      2498054,
+      2968024
+    ],
+    "LL": [
+      847434,
+      991248,
+      2031707,
+      3730582,
+      5874633,
+      7486724,
+      9456824,
+      28813361
+    ]
+  },
+  "shapes": {
+    "129280-8": {
+      "operation": "allgather",
+      "protocol": "Simple",
+      "successors": [
+        [
+          1,
+          2,
+          3,
+          7,
+          8,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11,
+          15,
+          0,
+          12,
+          13,
+          14
+        ],
+        [
+          4,
+          0,
+          1,
+          2,
+          5,
+          6,
+          7,
+          11,
+          12,
+          8,
+          9,
+          10,
+          13,
+          14,
+          15,
+          3
+        ],
+        [
+          3,
+          5,
+          0,
+          1,
+          7,
+          4,
+          10,
+          6,
+          11,
+          13,
+          8,
+          9,
+          15,
+          12,
+          2,
+          14
+        ],
+        [
+          3,
+          0,
+          6,
+          2,
+          7,
+          9,
+          4,
+          5,
+          11,
+          8,
+          14,
+          10,
+          15,
+          1,
+          12,
+          13
+        ],
+        [
+          1,
+          2,
+          3,
+          7,
+          8,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11,
+          15,
+          0,
+          12,
+          13,
+          14
+        ],
+        [
+          4,
+          0,
+          1,
+          2,
+          5,
+          6,
+          7,
+          11,
+          12,
+          8,
+          9,
+          10,
+          13,
+          14,
+          15,
+          3
+        ],
+        [
+          3,
+          5,
+          0,
+          1,
+          7,
+          4,
+          10,
+          6,
+          11,
+          13,
+          8,
+          9,
+          15,
+          12,
+          2,
+          14
+        ],
+        [
+          3,
+          0,
+          6,
+          2,
+          7,
+          9,
+          4,
+          5,
+          11,
+          8,
+          14,
+          10,
+          15,
+          1,
+          12,
+          13
+        ]
+      ]
+    },
+    "113120-7": {
+      "operation": "allgather",
+      "protocol": "Simple",
+      "successors": [
+        [
+          1,
+          2,
+          3,
+          7,
+          8,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11,
+          15,
+          0,
+          12,
+          13,
+          14
+        ],
+        [
+          4,
+          0,
+          1,
+          2,
+          5,
+          6,
+          7,
+          11,
+          12,
+          8,
+          9,
+          10,
+          13,
+          14,
+          15,
+          3
+        ],
+        [
+          3,
+          5,
+          0,
+          1,
+          7,
+          4,
+          10,
+          6,
+          11,
+          13,
+          8,
+          9,
+          15,
+          12,
+          2,
+          14
+        ],
+        [
+          3,
+          0,
+          6,
+          2,
+          7,
+          9,
+          4,
+          5,
+          11,
+          8,
+          14,
+          10,
+          15,
+          1,
+          12,
+          13
+        ],
+        [
+          1,
+          2,
+          3,
+          7,
+          8,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11,
+          15,
+          0,
+          12,
+          13,
+          14
+        ],
+        [
+          4,
+          0,
+          1,
+          2,
+          5,
+          6,
+          7,
+          11,
+          12,
+          8,
+          9,
+          10,
+          13,
+          14,
+          15,
+          3
+        ],
+        [
+          3,
+          5,
+          0,
+          1,
+          7,
+          4,
+          10,
+          6,
+          11,
+          13,
+          8,
+          9,
+          15,
+          12,
+          2,
+          14
+        ]
+      ]
+    },
+    "96960-8": {
+      "operation": "allgather",
+      "protocol": "LL",
+      "successors": [
+        [
+          1,
+          2,
+          3,
+          7,
+          8,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11,
+          15,
+          0,
+          12,
+          13,
+          14
+        ],
+        [
+          4,
+          0,
+          1,
+          2,
+          5,
+          6,
+          7,
+          11,
+          12,
+          8,
+          9,
+          10,
+          13,
+          14,
+          15,
+          3
+        ],
+        [
+          3,
+          5,
+          0,
+          1,
+          7,
+          4,
+          10,
+          6,
+          11,
+          13,
+          8,
+          9,
+          15,
+          12,
+          2,
+          14
+        ],
+        [
+          3,
+          0,
+          6,
+          2,
+          7,
+          9,
+          4,
+          5,
+          11,
+          8,
+          14,
+          10,
+          15,
+          1,
+          12,
+          13
+        ],
+        [
+          1,
+          2,
+          3,
+          7,
+          8,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11,
+          15,
+          0,
+          12,
+          13,
+          14
+        ],
+        [
+          4,
+          0,
+          1,
+          2,
+          5,
+          6,
+          7,
+          11,
+          12,
+          8,
+          9,
+          10,
+          13,
+          14,
+          15,
+          3
+        ],
+        [
+          3,
+          5,
+          0,
+          1,
+          7,
+          4,
+          10,
+          6,
+          11,
+          13,
+          8,
+          9,
+          15,
+          12,
+          2,
+          14
+        ],
+        [
+          3,
+          0,
+          6,
+          2,
+          7,
+          9,
+          4,
+          5,
+          11,
+          8,
+          14,
+          10,
+          15,
+          1,
+          12,
+          13
+        ]
+      ]
+    },
+    "80800-7": {
+      "operation": "allgather",
+      "protocol": "LL",
+      "successors": [
+        [
+          1,
+          2,
+          3,
+          7,
+          8,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11,
+          15,
+          0,
+          12,
+          13,
+          14
+        ],
+        [
+          4,
+          0,
+          1,
+          2,
+          5,
+          6,
+          7,
+          11,
+          12,
+          8,
+          9,
+          10,
+          13,
+          14,
+          15,
+          3
+        ],
+        [
+          3,
+          5,
+          0,
+          1,
+          7,
+          4,
+          10,
+          6,
+          11,
+          13,
+          8,
+          9,
+          15,
+          12,
+          2,
+          14
+        ],
+        [
+          3,
+          0,
+          6,
+          2,
+          7,
+          9,
+          4,
+          5,
+          11,
+          8,
+          14,
+          10,
+          15,
+          1,
+          12,
+          13
+        ],
+        [
+          1,
+          2,
+          3,
+          7,
+          8,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11,
+          15,
+          0,
+          12,
+          13,
+          14
+        ],
+        [
+          4,
+          0,
+          1,
+          2,
+          5,
+          6,
+          7,
+          11,
+          12,
+          8,
+          9,
+          10,
+          13,
+          14,
+          15,
+          3
+        ],
+        [
+          3,
+          5,
+          0,
+          1,
+          7,
+          4,
+          10,
+          6,
+          11,
+          13,
+          8,
+          9,
+          15,
+          12,
+          2,
+          14
+        ]
+      ]
+    },
+    "114688-1": {
+      "operation": "allreduce",
+      "protocol": "LL",
+      "successors": [
+        [
+          1,
+          2,
+          3,
+          7,
+          8,
+          4,
+          5,
+          6,
+          9,
+          10,
+          11,
+          15,
+          0,
+          12,
+          13,
+          14
+        ]
+      ]
+    }
+  },
+  "device_profiles": {
+    "allreduce": {
+      "calibration_basis": "atlahs_npkit_ll_ring_reduction_and_copy_v1",
+      "compiler_version": "target_unreported",
+      "cuda_version": "target_cuda_12_6",
+      "device_id": "gpu0",
+      "driver_version": "target_unreported",
+      "dtype": "fp16",
+      "engine_version": "vllm.0.6.semantic.v1",
+      "evidence": {
+        "asset_id": "atlahs-clariden-npkit-ring-allreduce-primitives",
+        "asset_sha256": "770afcf0a72323f91404ce5859844b4f3032cf2d0054c87207d1813ebf4b7e23",
+        "provenance": {
+          "allowed_claim_scope": "exploratory",
+          "calibration_level": "calibrated",
+          "generation_path": "Clariden NPKit LL per-primitive GPU data processing medians; log-byte interpolation",
+          "source_id": "https://github.com/spcl/atlahs/tree/main/goal_gen/ai/nccl_goal_generator/npkit_benchmark_results/clariden",
+          "source_mode": "real_trace"
+        }
+      },
+      "gpu_model": "GH200",
+      "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+      "model_version": "atlahs-output-allgather",
+      "operator_families": [
+        "npkit_ring_ll_direct_recv_7168B",
+        "npkit_ring_ll_direct_recv_copy_send_7168B",
+        "npkit_ring_ll_direct_recv_reduce_copy_send_7168B",
+        "npkit_ring_ll_recv_reduce_send_7168B",
+        "npkit_ring_ll_send_7168B"
+      ],
+      "points": [
+        {
+          "compute_service_ps": 123065,
+          "condition": {
+            "batch": 1,
+            "calibration_basis": "atlahs_npkit_ll_ring_reduction_and_copy_v1",
+            "compiler_version": "target_unreported",
+            "concurrency": 1,
+            "cuda_version": "target_cuda_12_6",
+            "device_id": "gpu0",
+            "driver_version": "target_unreported",
+            "dtype": "fp16",
+            "engine_version": "vllm.0.6.semantic.v1",
+            "ep": 1,
+            "gpu_model": "GH200",
+            "heads": 16,
+            "hidden_size": 32,
+            "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+            "model_version": "atlahs-output-allgather",
+            "operator_family": "npkit_ring_ll_direct_recv_7168B",
+            "runtime_version": "target_nccl_2_22_3",
+            "sequence_length": 1,
+            "stage": "prefill",
+            "tp": 16
+          },
+          "launch_overhead_ps": 0,
+          "memory_service_ps": 0,
+          "overlap_efficiency": 1,
+          "point_id": "npkit_ring_ll_direct_recv_7168B",
+          "service_scale": 1
+        },
+        {
+          "compute_service_ps": 146946,
+          "condition": {
+            "batch": 1,
+            "calibration_basis": "atlahs_npkit_ll_ring_reduction_and_copy_v1",
+            "compiler_version": "target_unreported",
+            "concurrency": 1,
+            "cuda_version": "target_cuda_12_6",
+            "device_id": "gpu0",
+            "driver_version": "target_unreported",
+            "dtype": "fp16",
+            "engine_version": "vllm.0.6.semantic.v1",
+            "ep": 1,
+            "gpu_model": "GH200",
+            "heads": 16,
+            "hidden_size": 32,
+            "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+            "model_version": "atlahs-output-allgather",
+            "operator_family": "npkit_ring_ll_direct_recv_copy_send_7168B",
+            "runtime_version": "target_nccl_2_22_3",
+            "sequence_length": 1,
+            "stage": "prefill",
+            "tp": 16
+          },
+          "launch_overhead_ps": 0,
+          "memory_service_ps": 0,
+          "overlap_efficiency": 1,
+          "point_id": "npkit_ring_ll_direct_recv_copy_send_7168B",
+          "service_scale": 1
+        },
+        {
+          "compute_service_ps": 228855,
+          "condition": {
+            "batch": 1,
+            "calibration_basis": "atlahs_npkit_ll_ring_reduction_and_copy_v1",
+            "compiler_version": "target_unreported",
+            "concurrency": 1,
+            "cuda_version": "target_cuda_12_6",
+            "device_id": "gpu0",
+            "driver_version": "target_unreported",
+            "dtype": "fp16",
+            "engine_version": "vllm.0.6.semantic.v1",
+            "ep": 1,
+            "gpu_model": "GH200",
+            "heads": 16,
+            "hidden_size": 32,
+            "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+            "model_version": "atlahs-output-allgather",
+            "operator_family": "npkit_ring_ll_direct_recv_reduce_copy_send_7168B",
+            "runtime_version": "target_nccl_2_22_3",
+            "sequence_length": 1,
+            "stage": "prefill",
+            "tp": 16
+          },
+          "launch_overhead_ps": 0,
+          "memory_service_ps": 0,
+          "overlap_efficiency": 1,
+          "point_id": "npkit_ring_ll_direct_recv_reduce_copy_send_7168B",
+          "service_scale": 1
+        },
+        {
+          "compute_service_ps": 198396,
+          "condition": {
+            "batch": 1,
+            "calibration_basis": "atlahs_npkit_ll_ring_reduction_and_copy_v1",
+            "compiler_version": "target_unreported",
+            "concurrency": 1,
+            "cuda_version": "target_cuda_12_6",
+            "device_id": "gpu0",
+            "driver_version": "target_unreported",
+            "dtype": "fp16",
+            "engine_version": "vllm.0.6.semantic.v1",
+            "ep": 1,
+            "gpu_model": "GH200",
+            "heads": 16,
+            "hidden_size": 32,
+            "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+            "model_version": "atlahs-output-allgather",
+            "operator_family": "npkit_ring_ll_recv_reduce_send_7168B",
+            "runtime_version": "target_nccl_2_22_3",
+            "sequence_length": 1,
+            "stage": "prefill",
+            "tp": 16
+          },
+          "launch_overhead_ps": 0,
+          "memory_service_ps": 0,
+          "overlap_efficiency": 1,
+          "point_id": "npkit_ring_ll_recv_reduce_send_7168B",
+          "service_scale": 1
+        },
+        {
+          "compute_service_ps": 963397,
+          "condition": {
+            "batch": 1,
+            "calibration_basis": "atlahs_npkit_ll_ring_reduction_and_copy_v1",
+            "compiler_version": "target_unreported",
+            "concurrency": 1,
+            "cuda_version": "target_cuda_12_6",
+            "device_id": "gpu0",
+            "driver_version": "target_unreported",
+            "dtype": "fp16",
+            "engine_version": "vllm.0.6.semantic.v1",
+            "ep": 1,
+            "gpu_model": "GH200",
+            "heads": 16,
+            "hidden_size": 32,
+            "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+            "model_version": "atlahs-output-allgather",
+            "operator_family": "npkit_ring_ll_send_7168B",
+            "runtime_version": "target_nccl_2_22_3",
+            "sequence_length": 1,
+            "stage": "prefill",
+            "tp": 16
+          },
+          "launch_overhead_ps": 0,
+          "memory_service_ps": 0,
+          "overlap_efficiency": 1,
+          "point_id": "npkit_ring_ll_send_7168B",
+          "service_scale": 1
+        }
+      ],
+      "portable_copy_bandwidth_gbps": 2000,
+      "portable_launch_overhead_ps": 1,
+      "portable_memory_bandwidth_gbps": 2000,
+      "portable_peak_tflops": 1,
+      "profile_id": "atlahs-clariden-npkit-ring-allreduce-primitives",
+      "runtime_version": "target_nccl_2_22_3",
+      "schema_version": "tilesim.device-performance.profile.v1",
+      "stages": [
+        "prefill"
+      ]
+    },
+    "allgather": {
+      "calibration_basis": "atlahs_npkit_gpu_data_processing_byte_transfer_v1",
+      "compiler_version": "target_unreported",
+      "cuda_version": "target_cuda_12_6",
+      "device_id": "gpu0",
+      "driver_version": "target_unreported",
+      "dtype": "fp16",
+      "engine_version": "vllm.0.6.semantic.v1",
+      "evidence": {
+        "asset_id": "atlahs-clariden-npkit-ring-primitive-v1",
+        "asset_sha256": "939f70f28811dbe178503e5b12ded03ea7102b63929f6e81008101cb81a682d6",
+        "provenance": {
+          "allowed_claim_scope": "exploratory",
+          "calibration_level": "calibrated",
+          "generation_path": "Clariden LL/Simple medians, log-byte interpolation, Ring data processing only",
+          "source_id": "https://github.com/spcl/atlahs/tree/main/goal_gen/ai/nccl_goal_generator/npkit_benchmark_results/clariden",
+          "source_mode": "real_trace"
+        }
+      },
+      "gpu_model": "GH200",
+      "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+      "model_version": "atlahs-output-allgather",
+      "operator_families": [
+        "npkit_allgather_ll_forward_10944B",
+        "npkit_allgather_ll_forward_12288B",
+        "npkit_allgather_ll_forward_7072B",
+        "npkit_allgather_ll_receive_10944B",
+        "npkit_allgather_ll_receive_12288B",
+        "npkit_allgather_ll_receive_7072B",
+        "npkit_allgather_ll_send_10944B",
+        "npkit_allgather_ll_send_12288B",
+        "npkit_allgather_ll_send_7072B",
+        "npkit_allgather_simple_forward_14592B",
+        "npkit_allgather_simple_forward_14816B",
+        "npkit_allgather_simple_forward_16384B",
+        "npkit_allgather_simple_receive_14592B",
+        "npkit_allgather_simple_receive_14816B",
+        "npkit_allgather_simple_receive_16384B",
+        "npkit_allgather_simple_send_14592B",
+        "npkit_allgather_simple_send_14816B",
+        "npkit_allgather_simple_send_16384B"
+      ],
+      "points": [
+        {
+          "compute_service_ps": 196114,
+          "condition": {
+            "batch": 1,
+            "calibration_basis": "atlahs_npkit_gpu_data_processing_byte_transfer_v1",
+            "compiler_version": "target_unreported",
+            "concurrency": 1,
+            "cuda_version": "target_cuda_12_6",
+            "device_id": "gpu0",
+            "driver_version": "target_unreported",
+            "dtype": "fp16",
+            "engine_version": "vllm.0.6.semantic.v1",
+            "ep": 1,
+            "gpu_model": "GH200",
+            "heads": 16,
+            "hidden_size": 32,
+            "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+            "model_version": "atlahs-output-allgather",
+            "operator_family": "npkit_allgather_ll_forward_10944B",
+            "runtime_version": "target_nccl_2_22_3",
+            "sequence_length": 1,
+            "stage": "prefill",
+            "tp": 16
+          },
+          "launch_overhead_ps": 0,
+          "memory_service_ps": 0,
+          "overlap_efficiency": 1,
+          "point_id": "npkit_allgather_ll_forward_10944B",
+          "service_scale": 1
+        },
+        {
+          "compute_service_ps": 212156,
+          "condition": {
+            "batch": 1,
+            "calibration_basis": "atlahs_npkit_gpu_data_processing_byte_transfer_v1",
+            "compiler_version": "target_unreported",
+            "concurrency": 1,
+            "cuda_version": "target_cuda_12_6",
+            "device_id": "gpu0",
+            "driver_version": "target_unreported",
+            "dtype": "fp16",
+            "engine_version": "vllm.0.6.semantic.v1",
+            "ep": 1,
+            "gpu_model": "GH200",
+            "heads": 16,
+            "hidden_size": 32,
+            "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+            "model_version": "atlahs-output-allgather",
+            "operator_family": "npkit_allgather_ll_forward_12288B",
+            "runtime_version": "target_nccl_2_22_3",
+            "sequence_length": 1,
+            "stage": "prefill",
+            "tp": 16
+          },
+          "launch_overhead_ps": 0,
+          "memory_service_ps": 0,
+          "overlap_efficiency": 1,
+          "point_id": "npkit_allgather_ll_forward_12288B",
+          "service_scale": 1
+        },
+        {
+          "compute_service_ps": 146031,
+          "condition": {
+            "batch": 1,
+            "calibration_basis": "atlahs_npkit_gpu_data_processing_byte_transfer_v1",
+            "compiler_version": "target_unreported",
+            "concurrency": 1,
+            "cuda_version": "target_cuda_12_6",
+            "device_id": "gpu0",
+            "driver_version": "target_unreported",
+            "dtype": "fp16",
+            "engine_version": "vllm.0.6.semantic.v1",
+            "ep": 1,
+            "gpu_model": "GH200",
+            "heads": 16,
+            "hidden_size": 32,
+            "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+            "model_version": "atlahs-output-allgather",
+            "operator_family": "npkit_allgather_ll_forward_7072B",
+            "runtime_version": "target_nccl_2_22_3",
+            "sequence_length": 1,
+            "stage": "prefill",
+            "tp": 16
+          },
+          "launch_overhead_ps": 0,
+          "memory_service_ps": 0,
+          "overlap_efficiency": 1,
+          "point_id": "npkit_allgather_ll_forward_7072B",
+          "service_scale": 1
+        },
+        {
+          "compute_service_ps": 158205,
+          "condition": {
+            "batch": 1,
+            "calibration_basis": "atlahs_npkit_gpu_data_processing_byte_transfer_v1",
+            "compiler_version": "target_unreported",
+            "concurrency": 1,
+            "cuda_version": "target_cuda_12_6",
+            "device_id": "gpu0",
+            "driver_version": "target_unreported",
+            "dtype": "fp16",
+            "engine_version": "vllm.0.6.semantic.v1",
+            "ep": 1,
+            "gpu_model": "GH200",
+            "heads": 16,
+            "hidden_size": 32,
+            "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+            "model_version": "atlahs-output-allgather",
+            "operator_family": "npkit_allgather_ll_receive_10944B",
+            "runtime_version": "target_nccl_2_22_3",
+            "sequence_length": 1,
+            "stage": "prefill",
+            "tp": 16
+          },
+          "launch_overhead_ps": 0,
+          "memory_service_ps": 0,
+          "overlap_efficiency": 1,
+          "point_id": "npkit_allgather_ll_receive_10944B",
+          "service_scale": 1
+        },
+        {
+          "compute_service_ps": 169485,
+          "condition": {
+            "batch": 1,
+            "calibration_basis": "atlahs_npkit_gpu_data_processing_byte_transfer_v1",
+            "compiler_version": "target_unreported",
+            "concurrency": 1,
+            "cuda_version": "target_cuda_12_6",
+            "device_id": "gpu0",
+            "driver_version": "target_unreported",
+            "dtype": "fp16",
+            "engine_version": "vllm.0.6.semantic.v1",
+            "ep": 1,
+            "gpu_model": "GH200",
+            "heads": 16,
+            "hidden_size": 32,
+            "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+            "model_version": "atlahs-output-allgather",
+            "operator_family": "npkit_allgather_ll_receive_12288B",
+            "runtime_version": "target_nccl_2_22_3",
+            "sequence_length": 1,
+            "stage": "prefill",
+            "tp": 16
+          },
+          "launch_overhead_ps": 0,
+          "memory_service_ps": 0,
+          "overlap_efficiency": 1,
+          "point_id": "npkit_allgather_ll_receive_12288B",
+          "service_scale": 1
+        },
+        {
+          "compute_service_ps": 122364,
+          "condition": {
+            "batch": 1,
+            "calibration_basis": "atlahs_npkit_gpu_data_processing_byte_transfer_v1",
+            "compiler_version": "target_unreported",
+            "concurrency": 1,
+            "cuda_version": "target_cuda_12_6",
+            "device_id": "gpu0",
+            "driver_version": "target_unreported",
+            "dtype": "fp16",
+            "engine_version": "vllm.0.6.semantic.v1",
+            "ep": 1,
+            "gpu_model": "GH200",
+            "heads": 16,
+            "hidden_size": 32,
+            "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+            "model_version": "atlahs-output-allgather",
+            "operator_family": "npkit_allgather_ll_receive_7072B",
+            "runtime_version": "target_nccl_2_22_3",
+            "sequence_length": 1,
+            "stage": "prefill",
+            "tp": 16
+          },
+          "launch_overhead_ps": 0,
+          "memory_service_ps": 0,
+          "overlap_efficiency": 1,
+          "point_id": "npkit_allgather_ll_receive_7072B",
+          "service_scale": 1
+        },
+        {
+          "compute_service_ps": 1367763,
+          "condition": {
+            "batch": 1,
+            "calibration_basis": "atlahs_npkit_gpu_data_processing_byte_transfer_v1",
+            "compiler_version": "target_unreported",
+            "concurrency": 1,
+            "cuda_version": "target_cuda_12_6",
+            "device_id": "gpu0",
+            "driver_version": "target_unreported",
+            "dtype": "fp16",
+            "engine_version": "vllm.0.6.semantic.v1",
+            "ep": 1,
+            "gpu_model": "GH200",
+            "heads": 16,
+            "hidden_size": 32,
+            "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+            "model_version": "atlahs-output-allgather",
+            "operator_family": "npkit_allgather_ll_send_10944B",
+            "runtime_version": "target_nccl_2_22_3",
+            "sequence_length": 1,
+            "stage": "prefill",
+            "tp": 16
+          },
+          "launch_overhead_ps": 0,
+          "memory_service_ps": 0,
+          "overlap_efficiency": 1,
+          "point_id": "npkit_allgather_ll_send_10944B",
+          "service_scale": 1
+        },
+        {
+          "compute_service_ps": 1492844,
+          "condition": {
+            "batch": 1,
+            "calibration_basis": "atlahs_npkit_gpu_data_processing_byte_transfer_v1",
+            "compiler_version": "target_unreported",
+            "concurrency": 1,
+            "cuda_version": "target_cuda_12_6",
+            "device_id": "gpu0",
+            "driver_version": "target_unreported",
+            "dtype": "fp16",
+            "engine_version": "vllm.0.6.semantic.v1",
+            "ep": 1,
+            "gpu_model": "GH200",
+            "heads": 16,
+            "hidden_size": 32,
+            "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+            "model_version": "atlahs-output-allgather",
+            "operator_family": "npkit_allgather_ll_send_12288B",
+            "runtime_version": "target_nccl_2_22_3",
+            "sequence_length": 1,
+            "stage": "prefill",
+            "tp": 16
+          },
+          "launch_overhead_ps": 0,
+          "memory_service_ps": 0,
+          "overlap_efficiency": 1,
+          "point_id": "npkit_allgather_ll_send_12288B",
+          "service_scale": 1
+        },
+        {
+          "compute_service_ps": 954148,
+          "condition": {
+            "batch": 1,
+            "calibration_basis": "atlahs_npkit_gpu_data_processing_byte_transfer_v1",
+            "compiler_version": "target_unreported",
+            "concurrency": 1,
+            "cuda_version": "target_cuda_12_6",
+            "device_id": "gpu0",
+            "driver_version": "target_unreported",
+            "dtype": "fp16",
+            "engine_version": "vllm.0.6.semantic.v1",
+            "ep": 1,
+            "gpu_model": "GH200",
+            "heads": 16,
+            "hidden_size": 32,
+            "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+            "model_version": "atlahs-output-allgather",
+            "operator_family": "npkit_allgather_ll_send_7072B",
+            "runtime_version": "target_nccl_2_22_3",
+            "sequence_length": 1,
+            "stage": "prefill",
+            "tp": 16
+          },
+          "launch_overhead_ps": 0,
+          "memory_service_ps": 0,
+          "overlap_efficiency": 1,
+          "point_id": "npkit_allgather_ll_send_7072B",
+          "service_scale": 1
+        },
+        {
+          "compute_service_ps": 1000126,
+          "condition": {
+            "batch": 1,
+            "calibration_basis": "atlahs_npkit_gpu_data_processing_byte_transfer_v1",
+            "compiler_version": "target_unreported",
+            "concurrency": 1,
+            "cuda_version": "target_cuda_12_6",
+            "device_id": "gpu0",
+            "driver_version": "target_unreported",
+            "dtype": "fp16",
+            "engine_version": "vllm.0.6.semantic.v1",
+            "ep": 1,
+            "gpu_model": "GH200",
+            "heads": 16,
+            "hidden_size": 32,
+            "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+            "model_version": "atlahs-output-allgather",
+            "operator_family": "npkit_allgather_simple_forward_14592B",
+            "runtime_version": "target_nccl_2_22_3",
+            "sequence_length": 1,
+            "stage": "prefill",
+            "tp": 16
+          },
+          "launch_overhead_ps": 0,
+          "memory_service_ps": 0,
+          "overlap_efficiency": 1,
+          "point_id": "npkit_allgather_simple_forward_14592B",
+          "service_scale": 1
+        },
+        {
+          "compute_service_ps": 1002148,
+          "condition": {
+            "batch": 1,
+            "calibration_basis": "atlahs_npkit_gpu_data_processing_byte_transfer_v1",
+            "compiler_version": "target_unreported",
+            "concurrency": 1,
+            "cuda_version": "target_cuda_12_6",
+            "device_id": "gpu0",
+            "driver_version": "target_unreported",
+            "dtype": "fp16",
+            "engine_version": "vllm.0.6.semantic.v1",
+            "ep": 1,
+            "gpu_model": "GH200",
+            "heads": 16,
+            "hidden_size": 32,
+            "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+            "model_version": "atlahs-output-allgather",
+            "operator_family": "npkit_allgather_simple_forward_14816B",
+            "runtime_version": "target_nccl_2_22_3",
+            "sequence_length": 1,
+            "stage": "prefill",
+            "tp": 16
+          },
+          "launch_overhead_ps": 0,
+          "memory_service_ps": 0,
+          "overlap_efficiency": 1,
+          "point_id": "npkit_allgather_simple_forward_14816B",
+          "service_scale": 1
+        },
+        {
+          "compute_service_ps": 1015500,
+          "condition": {
+            "batch": 1,
+            "calibration_basis": "atlahs_npkit_gpu_data_processing_byte_transfer_v1",
+            "compiler_version": "target_unreported",
+            "concurrency": 1,
+            "cuda_version": "target_cuda_12_6",
+            "device_id": "gpu0",
+            "driver_version": "target_unreported",
+            "dtype": "fp16",
+            "engine_version": "vllm.0.6.semantic.v1",
+            "ep": 1,
+            "gpu_model": "GH200",
+            "heads": 16,
+            "hidden_size": 32,
+            "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+            "model_version": "atlahs-output-allgather",
+            "operator_family": "npkit_allgather_simple_forward_16384B",
+            "runtime_version": "target_nccl_2_22_3",
+            "sequence_length": 1,
+            "stage": "prefill",
+            "tp": 16
+          },
+          "launch_overhead_ps": 0,
+          "memory_service_ps": 0,
+          "overlap_efficiency": 1,
+          "point_id": "npkit_allgather_simple_forward_16384B",
+          "service_scale": 1
+        },
+        {
+          "compute_service_ps": 879162,
+          "condition": {
+            "batch": 1,
+            "calibration_basis": "atlahs_npkit_gpu_data_processing_byte_transfer_v1",
+            "compiler_version": "target_unreported",
+            "concurrency": 1,
+            "cuda_version": "target_cuda_12_6",
+            "device_id": "gpu0",
+            "driver_version": "target_unreported",
+            "dtype": "fp16",
+            "engine_version": "vllm.0.6.semantic.v1",
+            "ep": 1,
+            "gpu_model": "GH200",
+            "heads": 16,
+            "hidden_size": 32,
+            "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+            "model_version": "atlahs-output-allgather",
+            "operator_family": "npkit_allgather_simple_receive_14592B",
+            "runtime_version": "target_nccl_2_22_3",
+            "sequence_length": 1,
+            "stage": "prefill",
+            "tp": 16
+          },
+          "launch_overhead_ps": 0,
+          "memory_service_ps": 0,
+          "overlap_efficiency": 1,
+          "point_id": "npkit_allgather_simple_receive_14592B",
+          "service_scale": 1
+        },
+        {
+          "compute_service_ps": 879404,
+          "condition": {
+            "batch": 1,
+            "calibration_basis": "atlahs_npkit_gpu_data_processing_byte_transfer_v1",
+            "compiler_version": "target_unreported",
+            "concurrency": 1,
+            "cuda_version": "target_cuda_12_6",
+            "device_id": "gpu0",
+            "driver_version": "target_unreported",
+            "dtype": "fp16",
+            "engine_version": "vllm.0.6.semantic.v1",
+            "ep": 1,
+            "gpu_model": "GH200",
+            "heads": 16,
+            "hidden_size": 32,
+            "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+            "model_version": "atlahs-output-allgather",
+            "operator_family": "npkit_allgather_simple_receive_14816B",
+            "runtime_version": "target_nccl_2_22_3",
+            "sequence_length": 1,
+            "stage": "prefill",
+            "tp": 16
+          },
+          "launch_overhead_ps": 0,
+          "memory_service_ps": 0,
+          "overlap_efficiency": 1,
+          "point_id": "npkit_allgather_simple_receive_14816B",
+          "service_scale": 1
+        },
+        {
+          "compute_service_ps": 881000,
+          "condition": {
+            "batch": 1,
+            "calibration_basis": "atlahs_npkit_gpu_data_processing_byte_transfer_v1",
+            "compiler_version": "target_unreported",
+            "concurrency": 1,
+            "cuda_version": "target_cuda_12_6",
+            "device_id": "gpu0",
+            "driver_version": "target_unreported",
+            "dtype": "fp16",
+            "engine_version": "vllm.0.6.semantic.v1",
+            "ep": 1,
+            "gpu_model": "GH200",
+            "heads": 16,
+            "hidden_size": 32,
+            "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+            "model_version": "atlahs-output-allgather",
+            "operator_family": "npkit_allgather_simple_receive_16384B",
+            "runtime_version": "target_nccl_2_22_3",
+            "sequence_length": 1,
+            "stage": "prefill",
+            "tp": 16
+          },
+          "launch_overhead_ps": 0,
+          "memory_service_ps": 0,
+          "overlap_efficiency": 1,
+          "point_id": "npkit_allgather_simple_receive_16384B",
+          "service_scale": 1
+        },
+        {
+          "compute_service_ps": 944618,
+          "condition": {
+            "batch": 1,
+            "calibration_basis": "atlahs_npkit_gpu_data_processing_byte_transfer_v1",
+            "compiler_version": "target_unreported",
+            "concurrency": 1,
+            "cuda_version": "target_cuda_12_6",
+            "device_id": "gpu0",
+            "driver_version": "target_unreported",
+            "dtype": "fp16",
+            "engine_version": "vllm.0.6.semantic.v1",
+            "ep": 1,
+            "gpu_model": "GH200",
+            "heads": 16,
+            "hidden_size": 32,
+            "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+            "model_version": "atlahs-output-allgather",
+            "operator_family": "npkit_allgather_simple_send_14592B",
+            "runtime_version": "target_nccl_2_22_3",
+            "sequence_length": 1,
+            "stage": "prefill",
+            "tp": 16
+          },
+          "launch_overhead_ps": 0,
+          "memory_service_ps": 0,
+          "overlap_efficiency": 1,
+          "point_id": "npkit_allgather_simple_send_14592B",
+          "service_scale": 1
+        },
+        {
+          "compute_service_ps": 947036,
+          "condition": {
+            "batch": 1,
+            "calibration_basis": "atlahs_npkit_gpu_data_processing_byte_transfer_v1",
+            "compiler_version": "target_unreported",
+            "concurrency": 1,
+            "cuda_version": "target_cuda_12_6",
+            "device_id": "gpu0",
+            "driver_version": "target_unreported",
+            "dtype": "fp16",
+            "engine_version": "vllm.0.6.semantic.v1",
+            "ep": 1,
+            "gpu_model": "GH200",
+            "heads": 16,
+            "hidden_size": 32,
+            "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+            "model_version": "atlahs-output-allgather",
+            "operator_family": "npkit_allgather_simple_send_14816B",
+            "runtime_version": "target_nccl_2_22_3",
+            "sequence_length": 1,
+            "stage": "prefill",
+            "tp": 16
+          },
+          "launch_overhead_ps": 0,
+          "memory_service_ps": 0,
+          "overlap_efficiency": 1,
+          "point_id": "npkit_allgather_simple_send_14816B",
+          "service_scale": 1
+        },
+        {
+          "compute_service_ps": 963000,
+          "condition": {
+            "batch": 1,
+            "calibration_basis": "atlahs_npkit_gpu_data_processing_byte_transfer_v1",
+            "compiler_version": "target_unreported",
+            "concurrency": 1,
+            "cuda_version": "target_cuda_12_6",
+            "device_id": "gpu0",
+            "driver_version": "target_unreported",
+            "dtype": "fp16",
+            "engine_version": "vllm.0.6.semantic.v1",
+            "ep": 1,
+            "gpu_model": "GH200",
+            "heads": 16,
+            "hidden_size": 32,
+            "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+            "model_version": "atlahs-output-allgather",
+            "operator_family": "npkit_allgather_simple_send_16384B",
+            "runtime_version": "target_nccl_2_22_3",
+            "sequence_length": 1,
+            "stage": "prefill",
+            "tp": 16
+          },
+          "launch_overhead_ps": 0,
+          "memory_service_ps": 0,
+          "overlap_efficiency": 1,
+          "point_id": "npkit_allgather_simple_send_16384B",
+          "service_scale": 1
+        }
+      ],
+      "portable_copy_bandwidth_gbps": 2000,
+      "portable_launch_overhead_ps": 1,
+      "portable_memory_bandwidth_gbps": 2000,
+      "portable_peak_tflops": 1,
+      "profile_id": "atlahs-clariden-npkit-ring-primitive-v1",
+      "runtime_version": "target_nccl_2_22_3",
+      "schema_version": "tilesim.device-performance.profile.v1",
+      "stages": [
+        "prefill"
+      ]
+    }
+  },
+  "driver_parameters": {
+    "dense_execution": {
+      "attention_heads": 16,
+      "device_memory_bytes": 85899345920,
+      "device_profile_environment": {
+        "calibration_basis": "atlahs_npkit_gpu_data_processing_byte_transfer_v1",
+        "compiler_version": "target_unreported",
+        "cuda_version": "target_cuda_12_6",
+        "device_id": "gpu0",
+        "driver_version": "target_unreported",
+        "dtype": "fp16",
+        "engine_version": "vllm.0.6.semantic.v1",
+        "gpu_model": "GH200",
+        "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+        "model_version": "atlahs-output-allgather",
+        "runtime_version": "target_nccl_2_22_3"
+      },
+      "device_profile_id": "declared-100TF-2000GBps-uncalibrated-v1",
+      "device_profile_scope_policy": "homogeneous_matching_only",
+      "element_bytes": 2,
+      "hidden_size": 32,
+      "intermediate_size": 64,
+      "kv_capacity_bytes_per_rank": 1048576,
+      "kv_heads": 16,
+      "launch_overhead_ps": 1,
+      "layers": 1,
+      "memory_bandwidth_GBps": 2000,
+      "model_id": "DeepSeek-V3.1-Base/collective-boundary",
+      "model_revision": "atlahs-output-allgather",
+      "peak_tflops": 1,
+      "schema_version": "tilesim.dense_execution.v1",
+      "vocab_size": 32
+    },
+    "engine_semantic_version": "vllm.0.6.semantic.v1",
+    "engine_type": "vllm",
+    "mode": "replay",
+    "requested_features": [
+      "continuous_batching"
+    ],
+    "runtime_config": {
+      "batch_scheduler": "decode_priority",
+      "decode_collective_type": "AllReduce",
+      "decode_message_size_bytes": 0,
+      "decode_penalty_per_threshold": 0.25,
+      "default_participants": [
+        "gpu0",
+        "gpu1",
+        "gpu2",
+        "gpu3",
+        "gpu4",
+        "gpu5",
+        "gpu6",
+        "gpu7",
+        "gpu8",
+        "gpu9",
+        "gpu10",
+        "gpu11",
+        "gpu12",
+        "gpu13",
+        "gpu14",
+        "gpu15"
+      ],
+      "default_tp_degree": 16,
+      "initial_kv_tokens": 0,
+      "kv_admission_watermark": 1,
+      "kv_capacity_tokens": 65536,
+      "kv_fragmentation_overhead": 0,
+      "kv_page_size_tokens": 64,
+      "kv_tokens_per_prompt_token": 1,
+      "long_context_threshold_tokens": 512,
+      "max_active_requests": 8,
+      "max_batch_size": 1,
+      "min_kv_tokens_per_request": 1,
+      "prefill_collective_type": "AllGather",
+      "prefill_message_size_bytes": 0
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "trace_name": "balanced",
+  "mode": "replay",
+  "runtime_config": {
+    "kv_capacity_tokens": 65536,
+    "initial_kv_tokens": 0,
+    "max_active_requests": 8,
+    "max_batch_size": 2,
+    "batch_scheduler": "decode_priority",
+    "kv_page_size_tokens": 64,
+    "kv_fragmentation_overhead": 0,
+    "kv_admission_watermark": 1,
+    "long_context_threshold_tokens": 512,
+    "decode_penalty_per_threshold": 0.25,
+    "default_tp_degree": 1,
+    "default_participants": [
+      "gpu0"
+    ],
+    "prefill_collective_type": "AllGather",
+    "decode_collective_type": "AllReduce",
+    "prefill_message_size_bytes": 0,
+    "decode_message_size_bytes": 0,
+    "kv_tokens_per_prompt_token": 1,
+    "min_kv_tokens_per_request": 256
+  },
+  "requests": [
+    {
+      "request_id": "member-a",
+      "model_id": "synthetic-moe-2expert-capacity-v1",
+      "arrival_time_ps": 0,
+      "prompt_tokens": 5,
+      "decode_tokens": 3,
+      "priority_class": 0,
+      "burst_id": "steady",
+      "moe_routing_mode": "online_deferred"
+    },
+    {
+      "request_id": "member-b",
+      "model_id": "synthetic-moe-2expert-capacity-v1",
+      "arrival_time_ps": 0,
+      "prompt_tokens": 5,
+      "decode_tokens": 3,
+      "priority_class": 0,
+      "burst_id": "steady",
+      "moe_routing_mode": "online_deferred"
+    }
+  ],
+  "engine_type": "vllm",
+  "engine_semantic_version": "vllm.0.6.semantic.v1",
+  "requested_features": [
+    "continuous_batching"
+  ],
+  "trace_provenance": {
+    "source_mode": "synthetic_trace",
+    "calibration_level": "uncalibrated",
+    "allowed_claim_scope": "exploratory",
+    "source_id": "synthetic://moe-capacity-cpu",
+    "generation_path": "dense_execution.v1",
+    "notes": [
+      "Model-derived analytical demands in global DES; not hardware calibration."
+    ]
+  },
+  "dense_execution": {
+    "schema_version": "tilesim.dense_execution.v1",
+    "model_id": "synthetic-moe-2expert-capacity-v1",
+    "model_revision": "cpu-reference-2layer-64h-v1",
+    "layers": 2,
+    "hidden_size": 64,
+    "intermediate_size": 128,
+    "attention_heads": 4,
+    "kv_heads": 2,
+    "vocab_size": 256,
+    "element_bytes": 2,
+    "device_profile_id": "declared-100TF-2000GBps-uncalibrated-v1",
+    "peak_tflops": 100,
+    "memory_bandwidth_GBps": 2000,
+    "launch_overhead_ps": 2000000,
+    "device_memory_bytes": 85899345920,
+    "kv_capacity_bytes_per_rank": 34359738368,
+    "device_profile_scope_policy": "matching_only",
+    "moe_des": {
+      "schema_version": "tilesim.moe_des.v1",
+      "expert_devices": [
+        "gpu0",
+        "gpu1"
+      ],
+      "top_k": 1,
+      "tile_tokens": 3,
+      "buffer_slots": 8,
+      "buffer_capacity_bytes": 1048576,
+      "seed": 0,
+      "routing_rule": "round_robin_v1",
+      "expert_capacity_tokens": 4,
+      "capacity_overflow_policy": "queue_waves_v1"
+    }
+  }
+}

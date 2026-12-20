@@ -1,0 +1,10 @@
+{
+  "schema_version": "tilesim.workload_input.v1",
+  "source": {
+    "kind": "workload",
+    "path": "dense_workload.json",
+    "expected_source_mode": "synthetic_trace"
+  },
+  "topology": "topology.json",
+  "run_id": "prototype-dense"
+}

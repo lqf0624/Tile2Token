@@ -1,0 +1,19 @@
+@PACKAGE_INIT@
+
+include(CMakeFindDependencyMacro)
+find_dependency(Threads)
+
+include("${CMAKE_CURRENT_LIST_DIR}/TileSimTargets.cmake")
+
+# The exported implementation name is kept for existing consumers.
+# CMake before 3.18 cannot alias a non-global imported target.
+if(NOT TARGET TileSim::TileSim)
+  if(CMAKE_VERSION VERSION_LESS 3.18)
+    add_library(TileSim::TileSim INTERFACE IMPORTED)
+    set_property(TARGET TileSim::TileSim PROPERTY INTERFACE_LINK_LIBRARIES TileSim::TileSimLib)
+  else()
+    add_library(TileSim::TileSim ALIAS TileSim::TileSimLib)
+  endif()
+endif()
+
+check_required_components(TileSim)

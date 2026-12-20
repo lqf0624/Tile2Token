@@ -1,0 +1,52 @@
+{
+  "scenario_name": "two-device-inference",
+  "topology": {
+    "topology_name": "two-device-scale-up",
+    "devices": [
+      {
+        "device_id": "gpu0",
+        "device_type": "GPU",
+        "group_id": "node0"
+      },
+      {
+        "device_id": "gpu1",
+        "device_type": "GPU",
+        "group_id": "node0"
+      }
+    ],
+    "module_bindings": [
+      {
+        "module_name": "flow_scale_up_des",
+        "module_version": "1",
+        "module_kind": "scale_up",
+        "config_profile": "default",
+        "override_params": {
+          "bandwidth_gbps": 100,
+          "latency_us": 1
+        }
+      }
+    ],
+    "domains": [
+      {
+        "domain_id": "su0",
+        "domain_type": "scale_up",
+        "member_devices": [
+          "gpu0",
+          "gpu1"
+        ],
+        "module_binding": "flow_scale_up_des",
+        "default_fidelity": "des",
+        "failure_policy": "fail_closed"
+      }
+    ],
+    "links": [
+      {
+        "src_device": "gpu0",
+        "dst_device": "gpu1",
+        "domain_id": "su0",
+        "bandwidth_gbps": 100,
+        "latency_us": 1
+      }
+    ]
+  }
+}

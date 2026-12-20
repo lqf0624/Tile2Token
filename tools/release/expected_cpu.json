@@ -1,0 +1,31 @@
+{
+  "dense": {
+    "requests": 1,
+    "e2e_us": 149.525259,
+    "ttft_us": 37.997923,
+    "tpot_us": 37.175778,
+    "allreduce_bytes": 12160
+  },
+  "moe": {
+    "requests": 2,
+    "e2e_us": 171.074784,
+    "ttft_us": 70.436556,
+    "tpot_us": 50.319114,
+    "expert_gate_up": 18
+  },
+  "pd": {
+    "requests": 1,
+    "e2e_us": 107.220655,
+    "ttft_us": 26.293226,
+    "tpot_us": 26.975809,
+    "kv_bytes": 16384
+  },
+  "tile": {
+    "requests": 1,
+    "e2e_us": 277.437327,
+    "ttft_us": 93.969829,
+    "tpot_us": 61.155832,
+    "allreduce_bytes": 12160,
+    "tile_allreduces": 80
+  }
+}

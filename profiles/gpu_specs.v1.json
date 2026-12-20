@@ -1,0 +1,123 @@
+{
+  "schema_version": "tilesim.gpu_specs.v1",
+  "entries": [
+    {
+      "id": "nvidia-v100-pcie-16gb",
+      "vendor": "NVIDIA",
+      "form_factor": "PCIe",
+      "memory_nominal_GB": 16,
+      "memory_budget_bytes": 16000000000,
+      "memory_budget_conversion": "conservative nominal decimal GB; not measured CUDA-visible capacity",
+      "dense_tensor_tflops": {
+        "float16": 112
+      },
+      "memory_bandwidth_GBps": 900,
+      "source": {
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/v100-application-performance-guide.pdf",
+        "section": "Hardware specifications",
+        "accessed": "2026-10-21"
+      },
+      "calibration_status": "spec_only",
+      "notes": ""
+    },
+    {
+      "id": "nvidia-v100-pcie-32gb",
+      "vendor": "NVIDIA",
+      "form_factor": "PCIe",
+      "memory_nominal_GB": 32,
+      "memory_budget_bytes": 32000000000,
+      "memory_budget_conversion": "conservative nominal decimal GB; not measured CUDA-visible capacity",
+      "dense_tensor_tflops": {
+        "float16": 112
+      },
+      "memory_bandwidth_GBps": 900,
+      "source": {
+        "url": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/tesla-product-literature/v100-application-performance-guide.pdf",
+        "section": "Hardware specifications",
+        "accessed": "2026-10-21"
+      },
+      "calibration_status": "spec_only",
+      "notes": ""
+    },
+    {
+      "id": "nvidia-a100-pcie-80gb",
+      "vendor": "NVIDIA",
+      "form_factor": "PCIe",
+      "memory_nominal_GB": 80,
+      "memory_budget_bytes": 80000000000,
+      "memory_budget_conversion": "conservative nominal decimal GB; not measured CUDA-visible capacity",
+      "dense_tensor_tflops": {
+        "float16": 312,
+        "bfloat16": 312
+      },
+      "memory_bandwidth_GBps": 1935,
+      "source": {
+        "url": "https://images.nvidia.com/data-center/a100/a100-datasheet.pdf",
+        "section": "Page 1, specifications",
+        "accessed": "2026-10-21"
+      },
+      "calibration_status": "spec_only",
+      "notes": ""
+    },
+    {
+      "id": "nvidia-a100-sxm-80gb",
+      "vendor": "NVIDIA",
+      "form_factor": "SXM4",
+      "memory_nominal_GB": 80,
+      "memory_budget_bytes": 80000000000,
+      "memory_budget_conversion": "conservative nominal decimal GB; not measured CUDA-visible capacity",
+      "dense_tensor_tflops": {
+        "float16": 312,
+        "bfloat16": 312
+      },
+      "memory_bandwidth_GBps": 2039,
+      "source": {
+        "url": "https://images.nvidia.com/data-center/a100/a100-datasheet.pdf",
+        "section": "Page 1, specifications",
+        "accessed": "2026-10-21"
+      },
+      "calibration_status": "spec_only",
+      "notes": ""
+    },
+    {
+      "id": "nvidia-h100-pcie-80gb",
+      "vendor": "NVIDIA",
+      "form_factor": "PCIe",
+      "memory_nominal_GB": 80,
+      "memory_budget_bytes": 80000000000,
+      "memory_budget_conversion": "conservative nominal decimal GB; not measured CUDA-visible capacity",
+      "dense_tensor_tflops": {
+        "float16": 756,
+        "bfloat16": 756
+      },
+      "memory_bandwidth_GBps": 2000,
+      "source": {
+        "url": "https://resources.nvidia.com/en-us-hopper-architecture",
+        "section": "v1.04 Table 1; PB-11133-001 v02 Table 2",
+        "accessed": "2026-10-21"
+      },
+      "calibration_status": "spec_only",
+      "notes": "Memory bandwidth uses 2000 GB/s product brief rather than preliminary whitepaper 2039."
+    },
+    {
+      "id": "nvidia-h100-sxm-80gb",
+      "vendor": "NVIDIA",
+      "form_factor": "SXM5",
+      "memory_nominal_GB": 80,
+      "memory_budget_bytes": 80000000000,
+      "memory_budget_conversion": "conservative nominal decimal GB; not measured CUDA-visible capacity",
+      "dense_tensor_tflops": {
+        "float16": 989.4,
+        "bfloat16": 989.4
+      },
+      "memory_bandwidth_GBps": 3352,
+      "source": {
+        "url": "https://resources.nvidia.com/en-us-hopper-architecture",
+        "section": "v1.04 Tables 1 and 3",
+        "accessed": "2026-10-21"
+      },
+      "calibration_status": "spec_only",
+      "notes": "Table 3 marks bandwidth not finalized; this is a versioned planning parameter, not a measurement."
+    }
+  ]
+}

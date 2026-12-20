@@ -1,0 +1,12 @@
+/build*/
+/stage/
+/client/
+/run-*/
+/group-*/
+/dense-02/
+/check-*/
+/moe-*/
+/measured-*/
+/comm-run/
+__pycache__/
+*.py[cod]
