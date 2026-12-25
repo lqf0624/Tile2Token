@@ -12,7 +12,7 @@
 <p align="center">
   <a href="README.md">English</a> · <strong>简体中文</strong>
   &nbsp; / &nbsp;
-  <a href="https://lqf0624.github.io/Tile2Token/zh/">项目主页</a> ·
+  <a href="BACKENDS.md">后端指南</a> ·
   <a href="#interconnects">新型互联</a> ·
   <a href="#start">快速开始</a> ·
   <a href="#experiment">复现实验</a> ·
@@ -31,9 +31,9 @@
 | 互联场景 | 后端 | 可观察的行为 |
 | --- | --- | --- |
 | 默认 CPU 示例 | 内置流级离散事件仿真（DES） | 链路争用、排队和完成反馈 |
-| 纵向扩展 · Scale-Up Ethernet（SUE） | [SUE-Sim](BACKENDS.md#scale-up-with-sue-sim) | 单流接收完成，或通过在线步进保留相邻注入之间的在途状态 |
-| 横向扩展 · Ultra Ethernet（UE） | [UE-Sim](BACKENDS.md#scale-out-with-ue-sim) | IPDC 分段、逐跳排队、序列化、传播与完成反馈 |
-| 横向扩展 · Ultra Ethernet（UE） | [Soft-UE](BACKENDS.md#scale-out-with-soft-ue) | PDC 握手、发送窗口、ACK 与反压对传输进度的影响 |
+| 纵向扩展 · Scale-Up Ethernet（SUE） | [SUE-Sim](BACKENDS.md) | 单流接收完成，或通过在线步进保留相邻注入之间的在途状态 |
+| 横向扩展 · Ultra Ethernet（UE） | [UE-Sim](BACKENDS.md) | IPDC 分段、逐跳排队、序列化、传播与完成反馈 |
+| 横向扩展 · Ultra Ethernet（UE） | [Soft-UE](BACKENDS.md) | PDC 握手、发送窗口、ACK 与反压对传输进度的影响 |
 
 **如何选用**　下方实验直接使用内置后端。v0.0.1 公开了外部网络客户端接口，运行 SUE-Sim、UE-Sim 或 Soft-UE 还需另备匹配的驱动、适配器及依赖。参见[接入要求与运行核验](BACKENDS.md)。
 

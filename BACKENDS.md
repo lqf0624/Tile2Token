@@ -1,5 +1,7 @@
 # Optional CPU backends
 
+[Project site](https://lqf0624.github.io/Tile2Token/) · [中文主页](https://lqf0624.github.io/Tile2Token/zh/) · [Interactive tile experiment](https://lqf0624.github.io/Tile2Token/#experiment)
+
 Start with the [built-in examples](README.md#start). The public snapshot runs those examples on its own. An external network backend replaces the service of a selected domain. TileSight supplies an operator cost before the simulation starts.
 
 | Backend | Pinned source | Additional integration required |

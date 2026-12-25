@@ -12,7 +12,7 @@
 <p align="center">
   <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
   &nbsp; / &nbsp;
-  <a href="https://lqf0624.github.io/Tile2Token/">Project site</a> ·
+  <a href="BACKENDS.md">Backend guide</a> ·
   <a href="#interconnects">Interconnects</a> ·
   <a href="#start">Quick start</a> ·
   <a href="#experiment">Reproduce the plot</a> ·
@@ -31,9 +31,9 @@ Choose a transport backend for each network domain in the topology. When the req
 | Interconnect | Backend | What to inspect |
 | --- | --- | --- |
 | Default CPU examples | Built-in flow-level discrete-event simulation (DES) | Link contention, queueing and completion feedback |
-| Scale-Up Ethernet (SUE) | [SUE-Sim](BACKENDS.md#scale-up-with-sue-sim) | Single-flow receive completion or online stepping that preserves in-flight state across injections |
-| Ultra Ethernet (UE) for scale-out | [UE-Sim](BACKENDS.md#scale-out-with-ue-sim) | IPDC segmentation, per-hop queues, serialization, propagation and completion |
-| Ultra Ethernet (UE) for scale-out | [Soft-UE](BACKENDS.md#scale-out-with-soft-ue) | How PDC handshakes, send windows, ACKs and backpressure shape progress |
+| Scale-Up Ethernet (SUE) | [SUE-Sim](BACKENDS.md) | Single-flow receive completion or online stepping that preserves in-flight state across injections |
+| Ultra Ethernet (UE) for scale-out | [UE-Sim](BACKENDS.md) | IPDC segmentation, per-hop queues, serialization, propagation and completion |
+| Ultra Ethernet (UE) for scale-out | [Soft-UE](BACKENDS.md) | How PDC handshakes, send windows, ACKs and backpressure shape progress |
 
 The example below runs on the built-in backend. v0.0.1 includes the external network client. Running the SUE-Sim, UE-Sim or Soft-UE integrations requires separate matching drivers, adapters and dependencies. See [setup and verification](BACKENDS.md).
 
