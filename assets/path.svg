@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 648 356" width="648" height="356">
+<defs>
+<linearGradient id="a" x2="1" y2="1"><stop stop-color="#bce7ff"/><stop offset=".66" stop-color="#5797ff"/><stop offset="1" stop-color="#2762ff"/></linearGradient>
+<linearGradient id="b"><stop stop-color="#2664ff"/><stop offset=".5" stop-color="#74baff"/><stop offset="1" stop-color="#36debd"/></linearGradient>
+<linearGradient id="d" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#142d61"/><stop offset="1" stop-color="#071630"/></linearGradient>
+<pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r=".85" fill="#96caff" opacity=".33"/></pattern>
+<g id="tile"><path d="M0 0L20 10V18L0 8Z" fill="#1246c5"/><path d="M20 10L40 0V8L20 18Z" fill="#386dff"/><path d="M0 0L20 -10L40 0L20 10Z" fill="url(#a)" stroke="#91c1ff" stroke-width=".7"/></g>
+<path id="hex" d="M-42 0L-21-36H21L42 0L21 36H-21Z"/>
+</defs>
+<rect width="648" height="356" fill="url(#d)"/><path fill="url(#grid)" d="M0 0H648V356H0Z"/>
+<path d="M22 34V22H34 M614 22H626V34 M22 322V334H34 M614 334H626V322" stroke="#779bc4" stroke-width="1.3" fill="none"/>
+<g stroke="#41689c" stroke-dasharray="4 4"><path d="M127 52V271 M326 52V271 M538 52V271 M32 174H616"/></g>
+<g stroke="url(#b)" stroke-width="2.8" fill="none"><path d="M169 132 H214 Q224 132 234 122 L270 86 Q278 78 289 78 H370 Q382 78 390 86 L442 138 Q449 145 462 145 H520"/><path d="M191 151 H260 Q270 151 279 142 L301 120 Q309 112 319 112 H348 Q359 112 368 121 L401 154 Q411 164 422 164 H516"/><path d="M186 171 H236 Q248 171 258 181 L283 206 Q291 214 303 214 H360 Q370 214 378 206 L394 190 Q401 183 414 183 H516"/><path d="M168 189 H204 Q214 189 224 199 L266 241 Q276 251 290 251 H374 Q386 251 395 242 L427 210 Q435 202 447 202 H520"/></g>
+<g fill="#142f69" stroke="#5d91ff" stroke-width="1"><path d="M41 183L127 140L213 183L127 226Z"/><path d="M41 174L127 131L213 174L127 217Z"/></g><use href="#tile" x="107" y="124" opacity="1"/><use href="#tile" x="85" y="135" opacity="0.955"/><use href="#tile" x="63" y="146" opacity="0.91"/><use href="#tile" x="41" y="157" opacity="0.865"/><use href="#tile" x="129" y="135" opacity="0.955"/><use href="#tile" x="107" y="146" opacity="0.91"/><use href="#tile" x="85" y="157" opacity="0.865"/><use href="#tile" x="63" y="168" opacity="0.8200000000000001"/><use href="#tile" x="151" y="146" opacity="0.91"/><use href="#tile" x="129" y="157" opacity="0.865"/><use href="#tile" x="107" y="168" opacity="0.8200000000000001"/><use href="#tile" x="85" y="179" opacity="0.775"/><use href="#tile" x="173" y="157" opacity="0.865"/><use href="#tile" x="151" y="168" opacity="0.8200000000000001"/><use href="#tile" x="129" y="179" opacity="0.775"/><use href="#tile" x="107" y="190" opacity="0.73"/>
+<g fill="#77b7ff" stroke="#102556" stroke-width="1">
+<rect x="299" y="73" width="14" height="10" rx="2" fill="#65f4da"/><rect x="266" y="73" width="14" height="10" rx="2" fill="#7eaeff"/><rect x="364" y="107" width="14" height="10" rx="2" fill="#7eaeff"/><rect x="325" y="107" width="14" height="10" rx="2" fill="#65f4da"/><rect x="282" y="209" width="14" height="10" rx="2" fill="#7eaeff"/><rect x="342" y="209" width="14" height="10" rx="2" fill="#7eaeff"/><rect x="318" y="246" width="14" height="10" rx="2" fill="#65f4da"/><rect x="362" y="73" width="14" height="10" rx="2" fill="#7eaeff"/><rect x="312" y="209" width="14" height="10" rx="2" fill="#7eaeff"/><rect x="379" y="246" width="14" height="10" rx="2" fill="#65f4da"/></g>
+<g transform="translate(538 174)" stroke="#51ebcc" stroke-width="1.5">
+<use href="#hex" fill="none" transform="scale(1.53)" opacity=".4" stroke-dasharray="3 4"/><use href="#hex" fill="#0f4560" transform="scale(1.19)"/><use href="#hex" fill="#23bda4" y="7"/><use href="#hex" fill="#72f5d7"/><path d="M-18-11H18M0-11V17" stroke="#08314c" stroke-width="7"/>
+</g>
+<g text-anchor="middle" font-family="Consolas,monospace" font-size="18" font-weight="bold" letter-spacing="2"><text x="127" y="307" fill="#dbeaff">TILE</text><text x="326" y="307" fill="#dbeaff">FLOW</text><text x="538" y="307" fill="#6df5ce">TOKEN</text></g></svg>

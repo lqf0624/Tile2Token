@@ -1,0 +1,149 @@
+* { box-sizing:border-box }
+html { scroll-behavior:smooth; scroll-padding-top:30px }
+body { margin:0; background:white; color:#0c1932; font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"Microsoft YaHei",sans-serif; -webkit-font-smoothing:antialiased }
+a { color:#174cdd; text-decoration:none }
+a:hover { text-decoration:underline; text-underline-offset:4px }
+img { max-width:100%; display:block }
+a:focus-visible,button:focus-visible { outline:3px solid #eb8d21; outline-offset:4px }
+header { border-bottom:1px solid #e5ebf3 }
+.wrap { width:min(1152px,90%); margin:auto }
+.top,.links,.btns,.line,.foot { display:flex; align-items:center; justify-content:space-between }
+.top { min-height:84px; gap:20px }
+.brand { width:185px }
+.links { gap:28px; font-weight:600; font-size:14px }
+.links a,footer a { color:#263c5d }
+.lang { border-left:1px solid #d2dced; padding-left:24px }
+.primary,.secondary { display:inline-flex; align-items:center; justify-content:center; gap:12px; border-radius:7px; color:white; font-size:15px; font-weight:650; line-height:1.35; padding:14px 21px; background:#2151f3; border:1px solid #2151f3 }
+.primary:hover,.secondary:hover { background:#123acd; color:white; text-decoration:none }
+.secondary { color:#102444; background:white; border-color:#b8c9df }
+.btns { justify-content:flex-start; flex-wrap:wrap; gap:13px; margin:26px 0 18px }
+.hero { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:3.8%; padding:70px 0 60px }
+.tag,.chip,.num,code,pre,.mono,.rail,.buttons button,.copy { font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace }
+.tag,.num { font-size:13px; font-weight:700; letter-spacing:1.35px; color:#1b50e6; text-transform:uppercase }
+.tag { display:flex; gap:9px; align-items:center }
+.tag:before { content:""; width:8px; height:8px; border-radius:2px; background:#01ad92 }
+.hero p,.description { font-size:18px; line-height:1.58; color:#405470; margin:16px 0 }
+.hero p { max-width:530px }
+.hero-art { width:100%; border-radius:16px; box-shadow:0 24px 52px -26px #1f438780 }
+h1,h2,h3 { margin:0; font-weight:710; line-height:1.1; letter-spacing:-.046em }
+h1 { font-size:clamp(43px,4.6vw,67px); margin-top:18px }
+h1 span { color:#2051ef }
+h2 { font-size:clamp(31px,3.5vw,46px); margin:10px 0 15px }
+h3 { font-size:24px; letter-spacing:-.025em; line-height:1.22 }
+.sub { color:#536582; font-size:14px }
+.sub a { font-weight:600 }
+section.block { padding:66px 0 72px; border-top:1px solid #dce6f5 }
+.tint { background:#f5f8fe }
+.description { max-width:850px }
+.domains { display:grid; grid-template-columns:1fr 1fr; margin:32px 0 20px; gap:22px }
+.domain { background:white; border:1px solid #d6e1f0; padding:26px 28px; border-radius:14px; overflow:hidden }
+.domain p,.steps p { color:#425572; margin:12px 0 0 }
+.domain h3 { margin-top:12px }
+.domain b { color:#132645 }
+.domain svg { width:100%; display:block; margin:6px 0 22px }
+.chip { color:#1444c9; font-size:13px; line-height:1.2; letter-spacing:.08em; font-weight:700 }
+.domain:last-child .chip { color:#007f73 }
+.fine { font-size:15px; color:#415872; margin-top:20px }
+.steps { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:35px }
+.steps article { border-top:3px solid #2555f6; padding:21px 0 }
+.steps article:last-child { border-top-color:#00b59f }
+.steps h3 { font-size:21px }
+.lab { margin:28px 0 16px; padding:30px 34px 26px; border-radius:16px; background:#0b1934; color:#fff }
+.lab .line { gap:12px; flex-wrap:wrap }
+.buttons { display:flex; background:#1a3154; border-radius:7px; padding:4px; gap:4px }
+button { cursor:pointer }
+.buttons button,.copy { border:0; border-radius:4px; padding:8px 19px; font-size:15px; color:white; font-weight:bold; background:transparent }
+.buttons button[aria-pressed=true] { background:#b9d3ff; color:#0b1934 }
+.buttons button:hover { box-shadow:inset 0 0 0 1px #538fff }
+.lab .mono { color:#a9c2eb; font-size:14px }
+.readouts { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:26px 0 24px }
+.readouts strong { font-size:clamp(21px,3.6vw,40px); font-weight:620; letter-spacing:-.025em; font-variant-numeric:tabular-nums; display:block }
+.readouts div:last-child strong { color:#57e1c1 }
+.rail { height:84px; position:relative; margin:8px 12px 14px; font-size:13px }
+.rail:before { content:""; height:2px; background:#3861a4; position:absolute; top:44px; width:100% }
+.rail i { position:absolute; top:38px; width:15px; height:15px; transform:translateX(-50%); background:#49e3c3; clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%) }
+.rail b { position:absolute; transform:translateX(-50%); font-weight:500; color:#9ab2d8; top:57px }
+.rail b:before { content:""; position:absolute; left:50%; height:7px; width:1px; top:-15px; background:#7599d5 }
+.rail span { position:absolute; transform:translateX(-50%); color:#57e1c1; top:7px }
+.legend { color:#bdcfea; font-size:14px; margin:0 }
+.legend:before { content:"⬢"; color:#49e3c3; margin-right:8px }
+.data { width:100%; font-variant-numeric:tabular-nums; border-collapse:collapse; font-size:15px }
+th,td { text-align:right; padding:11px 9px; border-bottom:1px solid #dce6f5 }
+th:first-child,td:first-child { text-align:left }
+thead { color:#39536e }
+tbody tr.active { color:#1945c6; background:#edf3ff }
+.extra { display:grid; grid-template-columns:1fr 1fr; gap:35px; margin-top:26px }
+.extra p { color:#425572; margin-bottom:0 }
+.extra a { font-weight:600 }
+.snippet { position:relative; background:#0b1934; border-radius:12px; overflow:hidden; margin:24px 0 }
+.copy { position:absolute; right:12px; top:12px; border:1px solid #6a82aa; color:#b9d3ff; font-size:13px; padding:6px 13px }
+.copy:hover { color:white; border-color:white }
+pre { overflow:auto; line-height:1.85; margin:0; color:#cfe0ff; font-size:14px; padding:30px }
+.foot { gap:28px; padding:36px 0; flex-wrap:wrap }
+.foot img { width:355px }
+.foot p { font-size:14px; margin:6px 0; color:#526682 }
+.foot a { font-weight:600 }
+footer { border-top:1px solid #dce6f5 }
+html[lang=zh-CN] h1 { font-size:clamp(37px,4.2vw,59px); line-height:1.24 }
+html[lang=zh-CN] h2,html[lang=zh-CN] h3 { line-height:1.35; letter-spacing:-.02em }
+html[lang=zh-CN] p { line-height:1.8 }
+.nowrap { white-space:nowrap }
+@media(max-width:950px) { .top { min-height:72px }
+.brand { width:160px }
+.links { gap:18px }
+.hero { padding:46px 0 }
+.hero p,.description { font-size:16px }
+.btns { gap:10px }
+.primary,.secondary { padding:12px 15px; font-size:14px }
+.steps { gap:20px }
+.domain { padding:22px }
+.domain h3 { font-size:21px }
+ }
+@media(max-width:780px) { .hero,.domains,.steps,.extra { grid-template-columns:1fr; gap:22px }
+.hero { padding:42px 0 40px }
+.hero p { max-width:100% }
+.hero h1 { font-size:clamp(35px,8vw,55px) }
+.hero-art { width:100%; margin:0 auto; max-width:580px }
+.links a:not(.lang):not(.repo) { display:none }
+.links { gap:12px }
+.lang { padding-left:12px }
+.wrap { width:90%; max-width:600px }
+.brand { width:145px }
+.top { gap:10px }
+.block .wrap { overflow-wrap:break-word }
+section.block { padding:40px 0 }
+.domain { padding:20px }
+.steps article { padding:15px 0 0 }
+.lab { padding:22px 18px }
+.readouts { grid-template-columns:1fr 1fr }
+.readouts strong { font-size:30px }
+.rail { font-size:11px }
+.rail span { font-size:10px }
+.line { align-items:start }
+.data { font-size:13px }
+td,th { padding:9px 4px }
+.extra { gap:12px }
+.foot { justify-content:center; text-align:center }
+.foot img { max-width:100% }
+.steps h3 { font-size:21px }
+.tag,.num { font-size:12px; letter-spacing:.08em }
+pre { font-size:12px; padding:55px 16px 20px }
+.buttons button { padding:9px 24px }
+.hero .btns { margin-top:20px }
+.hero .sub { font-size:13px }
+ }
+@media(max-width:370px) { .links .repo { display:none }
+.hero h1,html[lang=zh-CN] .hero h1 { font-size:31px }
+.btns .primary,.btns .secondary { font-size:13px; padding:11px }
+.data { font-size:12px }
+.rail span { font-size:9px }
+.lab .mono { font-size:12px }
+ }
+h1,h2,h3 { text-wrap:balance }
+@media(max-width:485px) { .rail span:nth-of-type(even) { top:21px }
+.rail span:nth-of-type(odd) { top:0 }
+.fine a { display:inline-block }
+html[lang=zh-CN] h2 { font-size:clamp(25px,7vw,30px) }
+ }
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto }
+ }
