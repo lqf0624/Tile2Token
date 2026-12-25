@@ -12,6 +12,8 @@
 <p align="center">
   <a href="README.md">English</a> · <strong>简体中文</strong>
   &nbsp; / &nbsp;
+  <a href="https://lqf0624.github.io/Tile2Token/zh/">项目主页</a> ·
+  <a href="#interconnects">新型互联</a> ·
   <a href="#start">快速开始</a> ·
   <a href="#experiment">复现实验</a> ·
   <a href="#trace">追踪依赖</a> ·
@@ -20,6 +22,20 @@
 </p>
 
 **GPU 算完一个 Tile，就立刻发起通信，还是等几个 Tile 一起发？** Tile2Token 把这次选择放到同一条仿真时间线上，追踪它如何改变网络传输、首个 Token 的到达时间，以及后续每个 Token 的输出间隔。用一台 CPU 主机就能跑完下面的实验，无需 GPU 和模型权重。
+
+<a name="interconnects"></a>
+## 新型 GPU 互联怎样影响 Token 时延？
+
+在拓扑中为不同网络域选择传输后端。计算 Tile 就绪后，集合通信向网络提交传输需求。传输完成事件解除下游依赖，进而改变首 Token 和后续 Token 的输出时间。可以固定模型、负载和并行策略，比较不同互联方案下的排队、通信完成时间和请求时延。
+
+| 互联场景 | 后端 | 可观察的行为 |
+| --- | --- | --- |
+| 默认 CPU 示例 | 内置流级离散事件仿真（DES） | 链路争用、排队和完成反馈 |
+| 纵向扩展 · Scale-Up Ethernet（SUE） | [SUE-Sim](BACKENDS.md#scale-up-with-sue-sim) | 单流接收完成，或通过在线步进保留相邻注入之间的在途状态 |
+| 横向扩展 · Ultra Ethernet（UE） | [UE-Sim](BACKENDS.md#scale-out-with-ue-sim) | IPDC 分段、逐跳排队、序列化、传播与完成反馈 |
+| 横向扩展 · Ultra Ethernet（UE） | [Soft-UE](BACKENDS.md#scale-out-with-soft-ue) | PDC 握手、发送窗口、ACK 与反压对传输进度的影响 |
+
+**如何选用**　下方实验直接使用内置后端。v0.0.1 公开了外部网络客户端接口，运行 SUE-Sim、UE-Sim 或 Soft-UE 还需另备匹配的驱动、适配器及依赖。参见[接入要求与运行核验](BACKENDS.md)。
 
 ## 通信量相同，为什么首 Token 时延能减半？
 

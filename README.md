@@ -12,6 +12,8 @@
 <p align="center">
   <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
   &nbsp; / &nbsp;
+  <a href="https://lqf0624.github.io/Tile2Token/">Project site</a> ·
+  <a href="#interconnects">Interconnects</a> ·
   <a href="#start">Quick start</a> ·
   <a href="#experiment">Reproduce the plot</a> ·
   <a href="#trace">Follow a request</a> ·
@@ -20,6 +22,20 @@
 </p>
 
 **When a GPU finishes a tile, should it communicate immediately or wait for more tiles?** Tile2Token follows that decision through the network to the first token and every token after it. Run the examples on a CPU without model weights or a GPU.
+
+<a name="interconnects"></a>
+## How do GPU interconnects affect token latency?
+
+Choose a transport backend for each network domain in the topology. When the required tiles finish, a collective can issue transfers. Their completion releases dependent work. Hold the model, input and parallelism fixed to see how a change in transport affects queueing, collective completion and token timing.
+
+| Interconnect | Backend | What to inspect |
+| --- | --- | --- |
+| Default CPU examples | Built-in flow-level discrete-event simulation (DES) | Link contention, queueing and completion feedback |
+| Scale-Up Ethernet (SUE) | [SUE-Sim](BACKENDS.md#scale-up-with-sue-sim) | Single-flow receive completion or online stepping that preserves in-flight state across injections |
+| Ultra Ethernet (UE) for scale-out | [UE-Sim](BACKENDS.md#scale-out-with-ue-sim) | IPDC segmentation, per-hop queues, serialization, propagation and completion |
+| Ultra Ethernet (UE) for scale-out | [Soft-UE](BACKENDS.md#scale-out-with-soft-ue) | How PDC handshakes, send windows, ACKs and backpressure shape progress |
+
+The example below runs on the built-in backend. v0.0.1 includes the external network client. Running the SUE-Sim, UE-Sim or Soft-UE integrations requires separate matching drivers, adapters and dependencies. See [setup and verification](BACKENDS.md).
 
 ## Same bytes, different token latency
 
